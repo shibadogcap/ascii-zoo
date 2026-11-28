@@ -8,7 +8,11 @@
     "horizonY": 0.42,
     "floorBottomY": 0.9,
     "perspPow": 1.35,
-    "scaleRange": [0.46, 1.24]
+    "scaleRange": [0.46, 1.24],
+    "perches": [
+      { "id": "chabudai", "x": 0.73, "z": 0.68, "y": 0.65, "width": 0.12, "kinds": ["bird", "jump"] },
+      { "id": "transom", "x": 0.57, "z": 0.14, "y": 0.39, "width": 0.18, "kinds": ["bird"] }
+    ]
   },
   "astronomy": {
     "enabled": true,
@@ -146,17 +150,30 @@
         },
         {
           "x": 0.76,
-          "y": 0.7,
+          "y": 0.68,
           "anchor": "center",
           "colorSlot": "monoMid",
-          "depth": 91.5,
+          "z": 0.68,
           "lines": [
-            "      ~     ~      ",
-            "   .---.   (_)     ",
-            "  ( o )=   |_|     ",
+            "         ~    ~    ",
+            "       .---. (_)   ",
+            "      ( o )= |_|   ",
             " .----------------.",
             "|__________________|",
             " ||              || "
+          ]
+        },
+        {
+          "x": 0.07,
+          "y": 0.96,
+          "anchor": "bottom",
+          "colorSlot": "accentNear",
+          "foreground": true,
+          "lines": [
+            "  \\|/  ",
+            " (***) ",
+            "  _|_  ",
+            " |___| "
           ]
         },
         {

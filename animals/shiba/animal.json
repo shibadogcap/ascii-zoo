@@ -75,7 +75,9 @@
         "boundPitchAmp": 0.2,
         "boundCrouch": 0.025,
         "boundLeadLag": 0.14,
-        "boundFlightDuty": 0.54
+        "boundFlightDuty": 0.54,
+        "boundStride": 1.12,
+        "boundSpineFlex": 0.08
       },
       "legRadii": {
         "frontUpper": [0.068, 0.048],
@@ -386,9 +388,11 @@
   "behavior": {
     "default": "trot",
     "supported": ["trot", "zoomies", "sit", "nap", "sniff", "stretch", "kyohi"],
-    "cruiseSpeed": [0.55, 0.83],
-    "zoomiesSpeed": 1.85,
+    "cruiseSpeed": [0.68, 1.04],
+    "zoomiesSpeed": 2.05,
     "minTurnRadius": 0.82,
+    "paceVariation": 0.24,
+    "burstChance": 0.16,
     "ballReaction": "fetch",
     "petGlyphs": ["*", "+", "o"],
     "voiceGlyph": "wan",

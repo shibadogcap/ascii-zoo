@@ -21,6 +21,11 @@ node tools/scaffold.mjs background <id> --ja=背景の日本語名
 
 地平線・水面・壁下端の位置を表す`horizonY`（`0.05`から`0.85`）と床下端を表す`floorBottomY`（`0.4`から`0.99`）は、必ず`floorBottomY > horizonY + 0.04`となる関係にしてください。`perspPow`（`0.4`から`3.0`）には奥行きの遠近カーブ指数を、`scaleRange`には奥と手前でのキャラクター倍率（たとえば`[0.42, 1.2]`）を設定します。
 
+水中領域や高台の止まり木を持たせる場合は、`space`内に次の2項目を利用してください。
+
+- **`space.water`**: 水域の種類を指定します。全域水中なら`mode: "all"`、`shore`のように手前側だけを水中断面にする場合は`mode: "front"`と汀線奥行き`shoreZ`（例：`0.44`）、波振幅`shoreWaveAmp`、水面`surfaceY`、遊泳範囲`depthRange`を指定します。エンジンは水陸の境界を自動判定し、魚類・陸生動物・両棲動物の行動領域と潜水切替を制御します。
+- **`space.perches`**: 鳥や跳躍動物が乗れる足場配列です。各要素に`id`、`x`、`z`、`y`、`width`、対象`kinds`（`"bird"`・`"jump"`・`"any"`の配列）を指定します。同じ`x`・`z`に`ascii_props`（`z`指定付き）を置くと、動物の奥行きに応じて前後関係が自動で揃います。
+
 ## 3. 時間帯テーマと環境機能
 
 `astronomy.enabled`を`true`にすると、`defaultLat`、`defaultLon`、`defaultTzOffsetMin`の現地時刻から太陽と月の位置を計算し、`morning`、`day`、`sunset`、`night`の各テーマへ自動で切り替わります。また`weather.enabled`を`true`にすれば、Open-Meteoのライブ天気や手動天気（`clear`、`cloudy`、`rain`、`snow`）に応じて雲量や雨雪エフェクトを連動させることも可能です。
@@ -39,13 +44,15 @@ node tools/scaffold.mjs background <id> --ja=背景の日本語名
 | `clouds` | 流れるASCII雲（`stretch`、`thresholdOffset`） |
 | `hills` | 遠景・近景の丘陵（`far`・`near`カーブ、`crestGlyphs`、`fillFar`、`fillNear`） |
 | `water_surface` | 波立つ水面と光の筋（`surfaceY`、`causticRays`、`rayCount`） |
-| `seaweed` | 揺れる海藻（`strands`配列の位置・高さ・揺れ周波数） |
+| `tank_frame` | 1点透視のガラス水槽フレーム、LEDフード、水面メニスカス、砂底の光模様 |
+| `shoreline` | 奥の砂浜と波打ち際、手前の水中断面・波紋・水底（`space.water.mode: "front"`用） |
+| `seaweed` | 揺れる海藻（`strands`に`z`または`foreground: true`を指定可能） |
 | `room_frame` | 幅木、床模様（`tatami`/`wood`/`tile`/`plain`）、外景付きの窓枠`window` |
 | `ground_scatter` | 遠近密度付きの草花・砂粒・小石 |
 | `horizon_line` | 破線の地平線 |
 | `motes` | 蛍（`firefly`）、気泡（`bubble`）、埃・花びら（`dust`/`petal`）の浮遊粒子 |
 | `precipitation` | 雨脚、水面の波紋、雪片、積雪パッチ |
-| `ascii_props` | 岩、サンゴ、座布団、観葉植物などの固定ASCIIアート小物（24行・48文字以内） |
+| `ascii_props` | 岩、サンゴ、切り株、ちゃぶ台、盆栽などの小物（`z`で遠近ソート、`foreground: true`で最前景配置。24行・48文字以内） |
 
 ## 5. 検証とプレビュー確認
 

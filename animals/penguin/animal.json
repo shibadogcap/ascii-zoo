@@ -59,6 +59,25 @@
         "flapAmp": 0.24
       }
     },
+    "aquatic": {
+      "swimSpeed": [1.25, 1.85],
+      "swimZoomiesSpeed": 2.45,
+      "verticalSpeed": 0.28,
+      "pitchGain": 1.6,
+      "bankGain": 0.24,
+      "swimPose": {
+        "hip": [-0.3, 0.42],
+        "chest": [0.08, 0.45],
+        "head": [0.32, 0.47],
+        "headPitch": 0.04
+      },
+      "wingStrokeFreq": 6.4,
+      "wingStrokeAmp": 0.3,
+      "undulateFreq": 4.5,
+      "undulateAmp": 0.04,
+      "trailLegs": true,
+      "preferWater": 0.52
+    },
     "poses": {
       "sit": { "hip": [-0.05, 0.17], "chest": [0.01, 0.48], "head": [0.04, 0.7], "headPitch": 0.03 },
       "nap": { "hip": [-0.14, 0.16], "chest": [0.08, 0.2], "head": [0.22, 0.3], "headPitch": -0.18 },
@@ -182,6 +201,7 @@
     },
     "adelie": {
       "label": { "en": "Adelie", "ja": "アデリー" },
+      "sizeScale": 0.88,
       "palettes": {
         "day": {
           "primary": [32, 36, 44], "highlight": [66, 72, 84], "shadow": [14, 16, 22],
@@ -192,6 +212,11 @@
     },
     "chick": {
       "label": { "en": "Chick", "ja": "ヒナ" },
+      "sizeScale": 0.72,
+      "partOverrides": {
+        "belly_plump": { "radii": [0.22, 0.255, 0.225] },
+        "beak": { "a": [0.1, -0.005, 0.0], "b": [0.215, -0.015, 0.0], "ra": 0.052, "rb": 0.018 }
+      },
       "palettes": {
         "day": {
           "primary": [146, 142, 136], "highlight": [178, 174, 168], "shadow": [98, 94, 90],
@@ -207,6 +232,8 @@
     "cruiseSpeed": [0.42, 0.66],
     "zoomiesSpeed": 1.38,
     "minTurnRadius": 0.68,
+    "paceVariation": 0.22,
+    "burstChance": 0.12,
     "ballReaction": "curious",
     "petGlyphs": ["*", "o", "+"],
     "voiceGlyph": "!",

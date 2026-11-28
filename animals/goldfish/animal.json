@@ -193,6 +193,39 @@
     },
     "demekin": {
       "label": { "en": "Black Moor", "ja": "黒出目金" },
+      "partOverrides": {
+        "body_plump": { "ra": 0.135, "rb": 0.195 },
+        "belly_bulb": { "radii": [0.205, 0.195, 0.175] }
+      },
+      "extraParts": [
+        {
+          "id": "telescope_eye",
+          "space": "head",
+          "shape": "ellipsoid",
+          "op": "union",
+          "mirrorZ": true,
+          "center": [0.062, 0.042, 0.125],
+          "radii": [0.068, 0.064, 0.074]
+        }
+      ],
+      "faceOverrides": {
+        "eyes": {
+          "material": "eye",
+          "center": [0.064, 0.042, 0.128],
+          "radii": [0.072, 0.068, 0.078],
+          "iris": { "material": "ink", "center": [0.096, 0.042, 0.158], "radii": [0.034, 0.036, 0.038] },
+          "happyArch": { "x": 0.076, "y": 0.044, "curve": 8.0, "halfW": 0.048, "thick": 0.016, "minZ": 0.095 },
+          "closedLine": { "x": 0.076, "y": 0.036, "halfW": 0.046, "thick": 0.014, "minZ": 0.095 }
+        }
+      },
+      "tailOverride": {
+        "length": 0.42,
+        "spreadY": 0.29,
+        "archHeight": 0.065,
+        "swayAmp": 0.15,
+        "radiusStart": 0.06,
+        "radiusEnd": 0.038
+      },
       "palettes": {
         "day": {
           "primary": [42, 42, 52], "highlight": [88, 92, 112], "shadow": [18, 18, 26],
@@ -203,6 +236,12 @@
     },
     "calico": {
       "label": { "en": "Shubunkin", "ja": "朱文金" },
+      "tailOverride": {
+        "length": 0.44,
+        "spreadY": 0.26,
+        "archHeight": 0.055,
+        "swayAmp": 0.15
+      },
       "palettes": {
         "day": {
           "primary": [216, 218, 224], "highlight": [244, 246, 250], "shadow": [134, 146, 168],
@@ -215,9 +254,11 @@
   "behavior": {
     "default": "trot",
     "supported": ["trot", "zoomies", "sit", "nap", "stretch"],
-    "cruiseSpeed": [0.45, 0.78],
-    "zoomiesSpeed": 1.65,
+    "cruiseSpeed": [0.76, 1.18],
+    "zoomiesSpeed": 1.95,
     "minTurnRadius": 0.62,
+    "paceVariation": 0.26,
+    "burstChance": 0.18,
     "ballReaction": "curious",
     "petGlyphs": ["o", "*", "+"],
     "voiceGlyph": "o",

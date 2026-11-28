@@ -110,19 +110,29 @@
       allCast: false
     },
     {
-      label: "水槽の和金魚",
+      label: "夕暮れ水槽の黒出目金",
       animal: "goldfish",
-      variant: "wakin",
+      variant: "demekin",
       background: "aquarium",
-      theme: "day",
+      theme: "sunset",
       weather: "clear",
       behavior: "trot",
       allCast: false
     },
     {
-      label: "夕暮れのフクロウ飛行",
+      label: "海辺のコウテイペンギン",
+      animal: "penguin",
+      variant: "emperor",
+      background: "shore",
+      theme: "day",
+      weather: "clear",
+      behavior: "auto",
+      allCast: false
+    },
+    {
+      label: "夕暮れのミミズク飛行",
       animal: "owl",
-      variant: "mori",
+      variant: "mimizuku",
       background: "outdoor",
       theme: "sunset",
       weather: "clear",
@@ -130,10 +140,10 @@
       allCast: false
     },
     {
-      label: "全員集合パレード",
+      label: "全員集合（海辺の入江）",
       animal: speciesIds[0] || "shiba",
       variant: null,
-      background: "outdoor",
+      background: "shore",
       theme: "sunset",
       weather: "clear",
       behavior: "auto",
@@ -264,6 +274,24 @@
     return state.cell === "auto" ? "auto" : Number(state.cell);
   }
 
+  function spawnLaneForBackground(spId, defaultLane, landIdx, landCount) {
+    var bgSpec = bgMap[state.background];
+    var wz = bgSpec && bgSpec.space && bgSpec.space.water;
+    if (!wz || wz.mode !== "front") return defaultLane;
+    var aSpec = animalMap[spId] || {};
+    var shoreZ = typeof wz.shoreZ === "number" ? wz.shoreZ : 0.45;
+    if (aSpec.locomotion === "swim") {
+      return Math.min(0.88, shoreZ + 0.28);
+    }
+    if (aSpec.rig && aSpec.rig.aquatic) {
+      return Math.min(0.86, shoreZ + 0.14);
+    }
+    var minLand = 0.18;
+    var maxLand = Math.max(0.24, shoreZ - 0.08);
+    if (landCount <= 1) return Math.min(maxLand, 0.28);
+    return minLand + ((maxLand - minLand) * (landIdx % landCount)) / (landCount - 1);
+  }
+
   function buildCastArray() {
     var narrow = window.innerWidth < 720;
     var baseSize = computedActorScale();
@@ -273,15 +301,20 @@
       var list = speciesIds.slice(0, 7);
       var n = list.length;
       var lanes = [0.22, 0.36, 0.5, 0.64, 0.78, 0.42, 0.84];
+      var landIds = list.filter(function (id) {
+        var aSpec = animalMap[id] || {};
+        return aSpec.locomotion !== "swim" && !(aSpec.rig && aSpec.rig.aquatic);
+      });
       return list.map(function (spId, idx) {
         var sp = speciesById[spId];
         var vr = spId === state.animal ? state.variant : sp.defaultVariant;
+        var landIdx = Math.max(0, landIds.indexOf(spId));
         return {
           species: spId,
           variant: vr,
           size: Math.max(0.65, baseSize * (n > 4 ? 0.86 : 0.94)),
           x: (idx + 0.5) / n,
-          lane: lanes[idx % lanes.length],
+          lane: spawnLaneForBackground(spId, lanes[idx % lanes.length], landIdx, landIds.length),
           facing: idx % 2 === 0 ? 1 : -1,
           behavior: beh
         };
@@ -294,7 +327,7 @@
         variant: state.variant,
         size: baseSize,
         x: 0.54,
-        lane: narrow ? 0.62 : 0.58,
+        lane: spawnLaneForBackground(state.animal, narrow ? 0.62 : 0.58, 0, 1),
         facing: 1,
         behavior: beh
       }
@@ -630,7 +663,7 @@
       "ascii-engine",
       "--zoo=/data/ascii-zoo",
       state.allCast
-        ? "--cast=" + speciesIds.slice(0, 6).map(function (id) { return id + ":" + speciesById[id].defaultVariant; }).join(",")
+        ? "--cast=" + speciesIds.slice(0, 7).map(function (id) { return id + ":" + speciesById[id].defaultVariant; }).join(",")
         : "--animal=" + state.animal + " --variant=" + state.variant,
       "--background=" + state.background,
       "--theme=" + state.theme,

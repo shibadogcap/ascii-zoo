@@ -58,12 +58,14 @@
       },
       "gait": {
         "mode": "bound",
-        "boundCycleSec": 0.64,
-        "boundHeight": 0.64,
-        "boundPitchAmp": 0.34,
-        "boundCrouch": 0.055,
+        "boundCycleSec": 0.44,
+        "boundHeight": 0.56,
+        "boundPitchAmp": 0.36,
+        "boundCrouch": 0.06,
         "boundLeadLag": 0.02,
-        "boundFlightDuty": 0.62
+        "boundFlightDuty": 0.62,
+        "boundStride": 1.28,
+        "boundSpineFlex": 0.16
       },
       "legRadii": {
         "frontUpper": [0.052, 0.038],
@@ -340,9 +342,14 @@
   "behavior": {
     "default": "hop",
     "supported": ["hop", "trot", "zoomies", "sit", "nap", "sniff", "stretch"],
-    "cruiseSpeed": [0.46, 0.72],
-    "zoomiesSpeed": 1.7,
+    "cruiseSpeed": [1.15, 1.62],
+    "zoomiesSpeed": 2.45,
     "minTurnRadius": 0.5,
+    "paceVariation": 0.28,
+    "burstChance": 0.22,
+    "canPerch": true,
+    "perchChance": 0.38,
+    "maxPerchLift": 0.11,
     "ballReaction": "curious",
     "petGlyphs": ["*", "+", "o"],
     "voiceGlyph": "!",

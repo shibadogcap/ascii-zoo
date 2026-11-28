@@ -8,22 +8,23 @@
 
 | ID | 名称 | 移動方式 | 主な特徴とバリエーション |
 | --- | --- | --- | --- |
-| `shiba` | 柴犬 | `quadruped` | 巻き尾と裏白模様を持つ柴犬（`aka`、`kuro`、`shiro`、`goma`） |
-| `cat` | 猫 | `quadruped` | S字尾と猫パンチ反応を持つ猫（`cha`、`kuro`、`shiro`、`mike`） |
-| `penguin` | ペンギン | `biped` | フリッパー翼とよちよち歩きを持つペンギン（`emperor`、`adelie`、`chick`） |
-| `goldfish` | 金魚 | `swim` | 背骨のうねりと扇状の尾びれを持つ金魚（`wakin`、`demekin`、`calico`） |
+| `shiba` | 柴犬 | `quadruped` | 巻き尾と裏白模様・ギャロップ駆け足を持つ柴犬（`aka`、`kuro`、`shiro`、`goma`） |
+| `cat` | 猫 | `quadruped` | S字尾と猫パンチ反応・家具への跳び乗りを持つ猫（`cha`、`kuro`、`shiro`、`mike`） |
+| `penguin` | ペンギン | `biped` / `aquatic` | 陸上のよちよち歩きと水中のフリッパー遊泳を切り替えるペンギン（`emperor`、`adelie`、`chick`） |
+| `goldfish` | 金魚 | `swim` | うねる背骨と出目・長尾などのバリエーション造形を持つ金魚（`wakin`、`demekin`、`calico`） |
 | `fox` | 狐 | `quadruped` | 細身の体・尖った鼻先・白い尾先のふさふさ尾を持つ狐（`aka`、`yuki`、`gin`） |
-| `owl` | フクロウ | `hover` | 丸い頭・大きな目・羽ばたく翼と止まり脚を持つフクロウ（`mori`、`shiro`、`mimizuku`） |
-| `rabbit` | ウサギ | `quadruped` | 長い立ち耳・丸い尻尾と両足跳躍バウンドを持つウサギ（`shiro`、`chairo`、`kuro`） |
+| `owl` | フクロウ | `hover` | 斜め離着陸と滑空・羽角の有無（ミミズク／シロフクロウ）を持つ鳥（`mori`、`shiro`、`mimizuku`） |
+| `rabbit` | ウサギ | `quadruped` | 長い立ち耳・背中を伸縮させる高速バウンド跳躍を持つウサギ（`shiro`、`chairo`、`kuro`） |
 
-背景データ（`backgrounds/`）は次の4種類を収録しています。
+背景データ（`backgrounds/`）は次の5種類を収録しています。
 
 | ID | 名称 | 空間種別 | 主な構成要素 |
 | --- | --- | --- | --- |
-| `outdoor` | 東京の空と丘 | `perspective_ground` | 太陽・月・雲・丘陵・天気連動エフェクト |
+| `outdoor` | 東京の空と丘 | `perspective_ground` | 太陽・月・雲・丘陵・切り株や杭の止まり木・前景の草・天気連動 |
+| `shore` | 海辺の入江 | `perspective_ground` | 奥の砂浜と波打ち際・手前の水中断面・水陸両棲と魚が共存する海岸 |
+| `room` | 日当たりのいい和室 | `perspective_ground` | 1点透視の畳と天井・雪見障子・座布団・ちゃぶ台（飛び乗り可）・前景盆栽 |
+| `aquarium` | 水槽 | `open_volume` | 1点透視のLEDフード水槽・水面メニスカス・光の筋・前後景の海藻・夕景テーマ |
 | `blank` | シンプル無地 | `perspective_ground` | キャラクターの造形を引き立てる無地スタジオ |
-| `aquarium` | 水槽 | `open_volume` | 水面の波・光の筋・海藻・泡・砂底 |
-| `room` | 和室 | `perspective_ground` | 1点透視の畳と天井・雪見障子・床の間・座布団・ちゃぶ台・行灯 |
 
 ## 見本ページ
 

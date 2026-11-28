@@ -40,13 +40,15 @@ node tools/scaffold.mjs animal <id> --locomotion=<quadruped|biped|swim|hover> --
 
 `variants`には最低1種類のバリエーションと必須の`palettes.day`を用意します。`morning`、`sunset`、`night`、`light`は省略しても`day`から自動計算されますが、夕焼けや夜間の色味を作り込む場合は個別に`[r, g, b]`配列を明記できます。
 
-## 4. 歩容・3D空間・ポーズ調整
+## 4. バリエーション造形差分・歩容・水陸両棲調整
 
-エンジンのソースコードを変えなくても、`rig`配下の設定だけで歩容や立体的な動きを制御可能です。
+エンジンのソースコードを変えなくても、`variants`配下や`rig`／`behavior`配下のJSON設定だけで、バリエーションごとの体型差分や立体的な動きを制御可能です。
 
-- **四足のギャロップ／バウンド歩容（`rig.quadruped.gait`）**: `mode`に`"walk"`（既定）、`"gallop"`、または`"bound"`を指定できます。`"walk"`のまま`gallopThreshold`（例：`1.38`）を設けると、通常歩行は速歩を保ち、全力疾走時だけ自動でギャロップへ切り替わります。`boundLeadLag`で左右脚の位相差（`0.0`でウサギのような揃い跳躍、`0.14`前後で犬や馬のような非対称ギャロップ）を調節でき、`boundCycleSec`、`boundHeight`、`boundPitchAmp`、`boundCrouch`、`boundFlightDuty`も調整可能です。
-- **3D遊泳（`rig.swim`）**: `depthRange`（画面上下の遊泳範囲、例：`[0.22, 0.82]`）、`verticalSpeed`、`pitchGain`、`bankGain`で水槽全体の立体的な泳ぎを調整します。
-- **3D飛行と着地（`rig.hover`）**: `flightAltitudeRange`（例：`[0.18, 0.46]`）、`verticalSpeed`、`glideThreshold`、`pitchGain`、`bankGain`を指定できます。`canPerch: false`にすると着地せず常に飛び続けます。着地時の畳んだ翼先は`foldedWingTip`（`chest`基準の相対座標）で整えます。
+- **バリエーションごとの造形差分（`variants.<id>`）**: 配色に加えて、`sizeScale`（体格倍率）、`partOverrides`（既存パーツの`hidden: true`非表示や座標・半径の上書き）、`extraParts`（出目金のような追加パーツ配列）、`faceOverrides`（目・鼻の位置上書き）、`tailOverride`（尾の長さや広がり上書き）を指定できます。
+- **四足のギャロップ／バウンド歩容（`rig.quadruped.gait`）**: `mode`に`"walk"`（既定）、`"gallop"`、または`"bound"`を指定します。`boundStride`で前後脚の伸縮ストライド倍率、`boundSpineFlex`で背骨のアーチしなり量、`boundLeadLag`で左右脚の位相差（`0.0`〜`0.14`）を調整し、`gallopThreshold`を設けると全力疾走時だけ自動でギャロップへ切り替わります。
+- **3D遊泳と水陸両棲モード（`rig.swim` / `rig.aquatic`）**: 魚類などは`rig.swim`で遊泳します。ペンギンのように陸上では`biped`として歩きつつ水中背景に入ったときだけ自動で潜水・遊泳へ切り替えたい動物には、`rig.aquatic`（`swimSpeed`、`swimPose`、`wingStrokeFreq`、`preferWater`など）を設定します。
+- **3D飛行・滑空と止まり木（`rig.hover` / `behavior.canPerch`）**: `hover`の動物は`flightAltitudeRange`、`glideBoost`（滑空中の加速倍率）、`foldedWingTip`を設定すると斜め離着陸と滑空を行います。また背景の`space.perches`を利用する場合、`hover.canPerch: true`にすると鳥類が高い足場に止まり、四足動物でも`behavior.canPerch: true`（`perchChance`、`maxPerchLift`）を設定すると切り株や家具へ放物線ジャンプで飛び乗ります。
+- **自然な速度揺らぎ**: `behavior.paceVariation`で巡航速度の緩急を、`behavior.burstChance`で時折走るダッシュ頻度を設定できます。
 
 休息や遊びを自然に見せるため、`rig.poses`には`sit`、`nap`、`sniff`、`stretch`、`stalk`の目標関節座標を設定してください。ボール投げへの反応は`behavior.ballReaction`で指定し、`fetch`、`bat`、`curious`、`flee`、`ignore`から選べます。時間帯別の行動比率は`behavior.dayWeights`に重みを持たせてください。
 

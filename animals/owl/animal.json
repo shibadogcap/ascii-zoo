@@ -48,6 +48,7 @@
       "flightAltitudeRange": [0.18, 0.46],
       "verticalSpeed": 0.24,
       "glideThreshold": 0.025,
+      "glideBoost": 1.34,
       "canPerch": true,
       "foldedWingTip": [-0.11, -0.15, 0.145],
       "wing": {
@@ -221,6 +222,9 @@
     },
     "shiro": {
       "label": { "en": "Snow White", "ja": "白" },
+      "partOverrides": {
+        "ear_tuft": { "hidden": true }
+      },
       "palettes": {
         "day": {
           "primary": [222, 226, 230], "highlight": [246, 248, 250], "shadow": [158, 168, 180],
@@ -241,6 +245,9 @@
     },
     "mimizuku": {
       "label": { "en": "Eagle Owl", "ja": "みみずく" },
+      "partOverrides": {
+        "ear_tuft": { "b": [-0.03, 0.28, 0.075], "ra": 0.048, "rb": 0.01 }
+      },
       "palettes": {
         "day": {
           "primary": [142, 124, 104], "highlight": [180, 162, 138], "shadow": [92, 78, 64],
@@ -263,9 +270,13 @@
   "behavior": {
     "default": "trot",
     "supported": ["trot", "hop", "sit", "nap", "sniff", "stretch"],
-    "cruiseSpeed": [0.34, 0.56],
-    "zoomiesSpeed": 1.2,
+    "cruiseSpeed": [1.28, 1.85],
+    "zoomiesSpeed": 2.55,
     "minTurnRadius": 0.6,
+    "paceVariation": 0.24,
+    "burstChance": 0.18,
+    "canPerch": true,
+    "perchChance": 0.78,
     "ballReaction": "curious",
     "petGlyphs": ["*", "o", "+"],
     "voiceGlyph": "hoo",
