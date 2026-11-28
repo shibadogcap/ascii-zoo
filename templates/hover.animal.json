@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "custom_hover",
+  "label": { "en": "Custom Flyer", "ja": "飛行生物テンプレート" },
+  "description": "Minimal hovering/flying creature template with flapping wings, aerodynamic body, and perch legs.",
+  "locomotion": "hover",
+  "defaultSize": 0.9,
+  "defaultVariant": "classic",
+  "bounds": {
+    "boundRadius": 0.94,
+    "midY": 0.44,
+    "shadow": { "enabled": true, "rxMin": 0.16, "rxSpan": 0.12, "ryMin": 0.06, "rySpan": 0.04 }
+  },
+  "rig": {
+    "pawY": 0.03,
+    "spine": { "hip": [-0.18, 0.36], "chest": [0.1, 0.46], "head": [0.22, 0.58] },
+    "hover": {
+      "baseAltitude": 0.48,
+      "bobAmp": 0.08,
+      "bobFreq": 2.4,
+      "wingFlapFreq": 11.5,
+      "wingFlapAmp": 0.22,
+      "wing": { "rootOffset": [0.0, 0.04, 0.1], "tipOffset": [-0.14, 0.18, 0.3], "ra": 0.045, "rb": 0.016 },
+      "perchLegs": { "stanceZ": 0.06, "hipOffset": [0.0, -0.04], "legRadii": [0.02, 0.014], "foot": [0.04, 0.014, 0.03] }
+    },
+    "poses": {
+      "sit": { "hip": [-0.14, 0.22], "chest": [0.06, 0.36], "head": [0.18, 0.5] },
+      "nap": { "hip": [-0.12, 0.18], "chest": [0.08, 0.24], "head": [0.18, 0.34], "headPitch": -0.15 }
+    }
+  },
+  "geometry": {
+    "parts": [
+      { "id": "torso", "space": "body", "shape": "round_cone", "op": "smin", "k": 0.08, "a": { "joint": "hip" }, "b": { "joint": "chest" }, "ra": 0.1, "rb": 0.125 },
+      { "id": "skull", "space": "head", "shape": "ellipsoid", "op": "union", "center": [0.0, 0.0, 0.0], "radii": [0.11, 0.105, 0.105] },
+      { "id": "beak", "space": "head", "shape": "round_cone", "op": "smin", "k": 0.02, "a": [0.08, -0.01, 0.0], "b": [0.2, -0.02, 0.0], "ra": 0.03, "rb": 0.008 }
+    ],
+    "tail": { "kind": "plume", "length": 0.26, "archHeight": 0.08 }
+  },
+  "materials": {
+    "slots": [
+      { "name": "primary", "isPrimary": true },
+      { "name": "belly", "tonalDark": 0.2, "tonalLight": -0.14 },
+      { "name": "ink", "isInk": true }
+    ],
+    "face": {
+      "eyes": { "material": "ink", "center": [0.065, 0.025, 0.07], "radii": [0.024, 0.024, 0.024] }
+    },
+    "markings": [
+      { "kind": "chest_front", "material": "belly", "chestXOffset": -0.02, "headYMargin": 0.04, "minY": 0.1 }
+    ]
+  },
+  "variants": {
+    "classic": {
+      "label": { "en": "Classic", "ja": "基本" },
+      "palettes": {
+        "day": { "primary": [82, 152, 206], "belly": [232, 236, 240], "ink": [20, 22, 28] }
+      }
+    }
+  },
+  "behavior": {
+    "default": "trot",
+    "supported": ["trot", "zoomies", "sit", "nap", "stretch"],
+    "ballReaction": "flee"
+  }
+}

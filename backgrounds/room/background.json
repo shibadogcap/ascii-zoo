@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "room",
+  "label": { "en": "Cozy Tatami Room", "ja": "日当たりのいい和室" },
+  "description": "Warm indoor tatami room with framed window showing live sky, indoor cushion, houseplant, teacup, and floating dust motes.",
+  "space": {
+    "kind": "perspective_ground",
+    "horizonY": 0.42,
+    "floorBottomY": 0.9,
+    "perspPow": 1.35,
+    "scaleRange": [0.46, 1.2]
+  },
+  "astronomy": {
+    "enabled": true,
+    "defaultLat": 35.6762,
+    "defaultLon": 139.6503,
+    "defaultTzOffsetMin": 540,
+    "locationLabel": "東京"
+  },
+  "weather": {
+    "enabled": false,
+    "default": "clear"
+  },
+  "defaultTheme": "auto",
+  "themes": {
+    "morning": {
+      "isDark": false,
+      "background": "#f6f0e4",
+      "skyTop": [126, 168, 206],
+      "skyMid": [178, 174, 188],
+      "skyHorizon": [232, 162, 114],
+      "lightDir": [0.58, 0.48, 0.64],
+      "rimColor": [252, 204, 146],
+      "rimStrength": 0.28,
+      "monoInk": [46, 40, 34],
+      "monoMid": [112, 98, 84],
+      "monoMuted": [168, 152, 134],
+      "monoAccent": [196, 108, 56],
+      "celestial": [236, 148, 68],
+      "accentNear": [96, 142, 86],
+      "ground": [168, 158, 126],
+      "mote": [234, 198, 136],
+      "shadow": [146, 136, 118],
+      "ball": [192, 82, 54]
+    },
+    "day": {
+      "isDark": false,
+      "background": "#f4efe4",
+      "skyTop": [72, 142, 208],
+      "skyMid": [122, 174, 218],
+      "skyHorizon": [172, 204, 226],
+      "lightDir": [-0.3, 0.74, 0.6],
+      "rimColor": [255, 248, 232],
+      "rimStrength": 0.22,
+      "monoInk": [44, 38, 32],
+      "monoMid": [108, 94, 78],
+      "monoMuted": [164, 148, 126],
+      "monoAccent": [186, 98, 46],
+      "celestial": [238, 194, 76],
+      "accentNear": [86, 138, 82],
+      "ground": [158, 150, 116],
+      "mote": [226, 188, 124],
+      "shadow": [142, 134, 114],
+      "ball": [194, 78, 52]
+    },
+    "sunset": {
+      "isDark": true,
+      "background": "#22161c",
+      "skyTop": [94, 62, 126],
+      "skyMid": [192, 86, 104],
+      "skyHorizon": [244, 142, 82],
+      "lightDir": [-0.52, 0.34, 0.42],
+      "rimColor": [255, 182, 106],
+      "rimStrength": 0.48,
+      "monoInk": [246, 224, 198],
+      "monoMid": [188, 144, 124],
+      "monoMuted": [126, 92, 88],
+      "monoAccent": [244, 156, 86],
+      "celestial": [255, 212, 118],
+      "accentNear": [102, 132, 92],
+      "ground": [122, 88, 76],
+      "mote": [252, 196, 132],
+      "shadow": [14, 8, 12],
+      "ball": [250, 194, 92]
+    },
+    "night": {
+      "isDark": true,
+      "background": "#12151e",
+      "skyTop": [32, 46, 78],
+      "skyMid": [46, 66, 108],
+      "skyHorizon": [68, 94, 138],
+      "lightDir": [-0.42, 0.68, 0.6],
+      "rimColor": [244, 216, 158],
+      "rimStrength": 0.42,
+      "monoInk": [232, 226, 214],
+      "monoMid": [162, 152, 142],
+      "monoMuted": [96, 94, 104],
+      "monoAccent": [234, 166, 94],
+      "celestial": [246, 240, 214],
+      "accentNear": [82, 126, 92],
+      "ground": [94, 92, 88],
+      "mote": [242, 212, 142],
+      "shadow": [7, 8, 14],
+      "ball": [238, 168, 92]
+    },
+    "light": {
+      "isDark": false,
+      "background": "#f5f2ea",
+      "lightDir": [-0.3, 0.72, 0.62],
+      "rimColor": [245, 242, 234],
+      "rimStrength": 0.08,
+      "monoInk": [34, 30, 26],
+      "monoMid": [108, 100, 90],
+      "monoMuted": [168, 158, 144],
+      "monoAccent": [186, 98, 42],
+      "accentNear": [128, 144, 118],
+      "ground": [180, 172, 156],
+      "mote": [196, 168, 134],
+      "shadow": [156, 146, 132],
+      "ball": [176, 82, 54]
+    }
+  },
+  "layers": [
+    {
+      "type": "room_frame",
+      "wallBottomY": 0.42,
+      "floorPattern": "tatami",
+      "window": { "x0": 0.28, "x1": 0.72, "y0": 0.07, "y1": 0.34, "mullions": true, "showSky": true }
+    },
+    {
+      "type": "ascii_props",
+      "items": [
+        { "x": 0.12, "y": 0.41, "anchor": "bottom", "colorSlot": "accentNear", "depth": 91, "lines": ["  \\|/  ", " --*-- ", " |___| "] },
+        { "x": 0.38, "y": 0.72, "anchor": "center", "colorSlot": "monoAccent", "depth": 92, "lines": [" .-----. ", "(_______)"] },
+        { "x": 0.85, "y": 0.56, "anchor": "center", "colorSlot": "monoMid", "depth": 92, "lines": ["  ~ ", " [_]"] }
+      ]
+    },
+    { "type": "motes", "count": 10, "glyphs": [".", "'"], "yRange": [0.16, 0.78], "drift": "dust", "speed": 0.8, "colorSlot": "mote" }
+  ]
+}

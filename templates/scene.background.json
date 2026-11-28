@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "custom_scene",
+  "label": { "en": "Custom Scene", "ja": "背景テンプレート" },
+  "description": "Minimal scenic scene backdrop with sky wash, sun, horizon line, and ground scatter.",
+  "space": {
+    "kind": "perspective_ground",
+    "horizonY": 0.45,
+    "floorBottomY": 0.89,
+    "perspPow": 1.38,
+    "scaleRange": [0.42, 1.2]
+  },
+  "astronomy": {
+    "enabled": true,
+    "defaultLat": 35.6762,
+    "defaultLon": 139.6503,
+    "defaultTzOffsetMin": 540,
+    "locationLabel": "Tokyo"
+  },
+  "weather": {
+    "enabled": false,
+    "default": "clear"
+  },
+  "defaultTheme": "day",
+  "themes": {
+    "day": {
+      "isDark": false,
+      "background": "#f4f6f3",
+      "skyTop": [68, 138, 206],
+      "skyMid": [116, 170, 218],
+      "skyHorizon": [168, 202, 224],
+      "monoInk": [28, 36, 46],
+      "accentFar": [128, 166, 188],
+      "accentNear": [104, 148, 114],
+      "ground": [144, 164, 138],
+      "ball": [192, 76, 52]
+    },
+    "night": {
+      "isDark": true,
+      "background": "#0b101b",
+      "skyTop": [32, 44, 76],
+      "skyMid": [42, 60, 102],
+      "skyHorizon": [64, 90, 138],
+      "monoInk": [228, 232, 240],
+      "ground": [58, 72, 96],
+      "ball": [236, 166, 92]
+    }
+  },
+  "layers": [
+    { "type": "sky_gradient", "useTimeCurves": true },
+    { "type": "stars", "count": 28, "themes": ["night", "sunset"] },
+    { "type": "celestial", "sun": true, "moon": true },
+    { "type": "horizon_line", "glyph": "-", "step": 2, "colorSlot": "monoMuted" },
+    { "type": "ground_scatter", "densityFar": 0.005, "densityNear": 0.04, "glyphs": [".", ",", "'"], "colorSlot": "ground" }
+  ]
+}

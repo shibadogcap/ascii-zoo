@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "custom_quadruped",
+  "label": { "en": "Custom Quadruped", "ja": "四足歩行テンプレート" },
+  "description": "Minimal quadruped starter template with head, ears, snout, body, curled tail, and day/night auto-derived palettes.",
+  "locomotion": "quadruped",
+  "defaultSize": 1.0,
+  "defaultVariant": "classic",
+  "bounds": {
+    "boundRadius": 0.96,
+    "midY": 0.45,
+    "napMidYDrop": 0.16,
+    "hitRadius": 0.5,
+    "overlapRadius": 0.68,
+    "shadow": { "enabled": true, "rxMin": 0.22, "rxSpan": 0.22, "ryMin": 0.09, "rySpan": 0.07 }
+  },
+  "rig": {
+    "pawY": 0.035,
+    "spine": { "hip": [-0.28, 0.44], "chest": [0.21, 0.48], "head": [0.36, 0.72] },
+    "quadruped": {
+      "sockets": [[0.28, 0.084], [0.28, -0.084], [-0.29, 0.088], [-0.29, -0.088]],
+      "frontRootOffset": [0.07, -0.032, 0.084],
+      "hindRootOffset": [-0.01, -0.02, 0.088],
+      "frontLengths": [0.22, 0.23],
+      "hindLengths": { "femurStand": 0.19, "femurFold": 0.16, "tibia": 0.18, "metatarsal": 0.185 },
+      "legRadii": {
+        "frontUpper": [0.062, 0.044],
+        "frontLower": [0.042, 0.032],
+        "hindUpper": [0.086, 0.056],
+        "hindMid": [0.052, 0.038],
+        "hindLower": [0.036, 0.03],
+        "paw": [0.046, 0.028, 0.034],
+        "pawForwardOffset": 0.022,
+        "blendK": 0.048,
+        "hideOnNap": false
+      }
+    },
+    "poses": {
+      "sit": { "hip": [-0.23, 0.18], "chest": [0.08, 0.44], "head": [0.2, 0.7], "headPitch": 0.04 },
+      "nap": { "hip": [-0.24, 0.16], "chest": [0.16, 0.18], "head": [0.34, 0.24], "headPitch": -0.14 },
+      "sniff": { "chest": [0.23, 0.4], "head": [0.44, 0.24], "headPitch": -0.52 },
+      "stretch": { "hip": [-0.3, 0.5], "chest": [0.17, 0.22], "head": [0.36, 0.34], "headPitch": 0.2 }
+    }
+  },
+  "geometry": {
+    "headBoundR2": 0.32,
+    "headBlendK": 0.05,
+    "parts": [
+      { "id": "back", "space": "body", "shape": "round_cone", "op": "smin", "k": 0.1, "a": { "joint": "hip" }, "b": { "joint": "waist" }, "ra": 0.14, "rb": 0.135 },
+      { "id": "chest", "space": "body", "shape": "round_cone", "op": "smin", "k": 0.1, "a": { "joint": "waist" }, "b": { "joint": "chest" }, "ra": 0.138, "rb": 0.16 },
+      { "id": "neck", "space": "body", "shape": "round_cone", "op": "smin", "k": 0.08, "a": { "joint": "chest" }, "b": { "joint": "head", "offset": [-0.02, -0.04, 0.0] }, "ra": 0.13, "rb": 0.108 },
+      { "id": "skull", "space": "head", "shape": "ellipsoid", "op": "union", "center": [0.0, 0.01, 0.0], "radii": [0.15, 0.135, 0.152] },
+      { "id": "snout", "space": "head", "shape": "round_cone", "op": "smin", "k": 0.045, "a": [0.06, -0.025, 0.0], "b": [0.22, -0.032, 0.0], "ra": 0.08, "rb": 0.042 },
+      { "id": "ear", "space": "ear", "shape": "round_cone", "op": "smin", "k": 0.025, "mirrorZ": true, "pivot": [-0.01, 0.1, 0.1], "a": [0.0, 0.0, 0.0], "b": [0.02, 0.15, 0.04], "ra": 0.065, "rb": 0.015 }
+    ],
+    "tail": { "kind": "curled" }
+  },
+  "materials": {
+    "slots": [
+      { "name": "primary", "isPrimary": true },
+      { "name": "belly", "tonalDark": 0.18, "tonalLight": -0.15 },
+      { "name": "ink", "isInk": true }
+    ],
+    "face": {
+      "nose": { "material": "ink", "center": [0.23, -0.024, 0.0], "radii": [0.032, 0.026, 0.032] },
+      "eyes": { "material": "ink", "center": [0.11, 0.024, 0.08], "radii": [0.032, 0.032, 0.032] }
+    },
+    "markings": [
+      { "kind": "belly", "material": "belly", "hipXMargin": -0.03, "chestXMargin": 0.12, "belowSpine": 0.06 }
+    ]
+  },
+  "variants": {
+    "classic": {
+      "label": { "en": "Classic", "ja": "基本" },
+      "palettes": {
+        "day": { "primary": [172, 114, 68], "belly": [224, 206, 182], "ink": [26, 22, 20] }
+      }
+    }
+  },
+  "behavior": {
+    "default": "trot",
+    "supported": ["trot", "zoomies", "sit", "nap", "sniff", "stretch"],
+    "ballReaction": "fetch"
+  }
+}

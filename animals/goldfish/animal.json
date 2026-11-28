@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "id": "goldfish",
+  "label": { "en": "Goldfish", "ja": "金魚" },
+  "description": "Swimming ornamental goldfish with undulating spine, translucent paired fins, and sweeping veil tailfin.",
+  "locomotion": "swim",
+  "defaultSize": 0.94,
+  "defaultVariant": "wakin",
+  "bounds": {
+    "boundRadius": 0.98,
+    "midY": 0.44,
+    "napMidYDrop": 0.06,
+    "hitRadius": 0.46,
+    "overlapRadius": 0.6,
+    "shadow": {
+      "enabled": false
+    }
+  },
+  "rig": {
+    "pawY": 0.04,
+    "spine": {
+      "hip": [-0.24, 0.42],
+      "chest": [0.14, 0.44],
+      "head": [0.3, 0.45],
+      "waistArch": 0.02,
+      "neckT": 0.5,
+      "tailBaseOffset": [-0.08, 0.0],
+      "bendHipZ": -0.14,
+      "bendWaistZ": -0.04,
+      "bendChestZ": 0.08,
+      "bendHeadZ": 0.22,
+      "headYawScale": 0.9,
+      "baseHeadPitch": 0.0,
+      "breathFreq": 3.4,
+      "napBreathFreq": 1.6,
+      "breathAmp": 0.006
+    },
+    "swim": {
+      "baseAltitude": 0.42,
+      "bobAmp": 0.085,
+      "bobFreq": 1.6,
+      "undulateFreq": 4.4,
+      "undulateAmp": 0.075,
+      "fins": [
+        {
+          "attach": "waist",
+          "a": [-0.02, 0.14, 0.0],
+          "b": [-0.16, 0.28, 0.02],
+          "ra": 0.034,
+          "rb": 0.015,
+          "mirrorZ": false,
+          "waveAmp": 0.065
+        },
+        {
+          "attach": "chest",
+          "a": [0.02, -0.06, 0.11],
+          "b": [-0.1, -0.14, 0.22],
+          "ra": 0.032,
+          "rb": 0.016,
+          "mirrorZ": true,
+          "waveAmp": 0.045
+        }
+      ]
+    },
+    "poses": {
+      "sit": { "hip": [-0.24, 0.41], "chest": [0.14, 0.43], "head": [0.3, 0.45], "headPitch": 0.04 },
+      "nap": { "hip": [-0.24, 0.34], "chest": [0.14, 0.35], "head": [0.3, 0.36], "headPitch": -0.04 },
+      "sniff": { "chest": [0.16, 0.4], "head": [0.32, 0.38], "headPitch": -0.22, "bobFreq": 4.0, "bobAmp": 0.02 },
+      "stretch": { "hip": [-0.24, 0.45], "chest": [0.14, 0.48], "head": [0.29, 0.52], "headPitch": 0.2 }
+    }
+  },
+  "geometry": {
+    "headBoundR2": 0.24,
+    "headBlendK": 0.055,
+    "parts": [
+      {
+        "id": "body_plump",
+        "space": "body",
+        "shape": "round_cone",
+        "op": "smin",
+        "k": 0.1,
+        "a": { "joint": "hip" },
+        "b": { "joint": "chest" },
+        "ra": 0.125,
+        "rb": 0.175
+      },
+      {
+        "id": "belly_bulb",
+        "space": "body",
+        "shape": "ellipsoid",
+        "op": "smin",
+        "k": 0.08,
+        "center": { "joint": "waist", "offset": [0.02, -0.02, 0.0] },
+        "radii": [0.19, 0.165, 0.145]
+      },
+      {
+        "id": "peduncle",
+        "space": "body",
+        "shape": "round_cone",
+        "op": "smin",
+        "k": 0.06,
+        "a": { "joint": "hip" },
+        "b": { "joint": "tailBase" },
+        "ra": 0.115,
+        "rb": 0.055
+      },
+      {
+        "id": "neck_join",
+        "space": "body",
+        "shape": "round_cone",
+        "op": "smin",
+        "k": 0.06,
+        "a": { "joint": "chest" },
+        "b": { "joint": "head", "offset": [-0.02, 0.0, 0.0] },
+        "ra": 0.155,
+        "rb": 0.12
+      },
+      {
+        "id": "skull",
+        "space": "head",
+        "shape": "ellipsoid",
+        "op": "union",
+        "center": [-0.01, 0.0, 0.0],
+        "radii": [0.135, 0.125, 0.125]
+      },
+      {
+        "id": "snout_lip",
+        "space": "head",
+        "shape": "ellipsoid",
+        "op": "smin",
+        "k": 0.035,
+        "center": [0.11, -0.022, 0.0],
+        "radii": [0.045, 0.042, 0.045]
+      }
+    ],
+    "tail": {
+      "kind": "fan_fin",
+      "fanRays": 5,
+      "radiusStart": 0.054,
+      "radiusEnd": 0.034,
+      "blendK": 0.055,
+      "length": 0.32,
+      "spreadY": 0.21,
+      "archHeight": 0.04,
+      "swayAmp": 0.12
+    }
+  },
+  "materials": {
+    "slots": [
+      { "name": "primary", "isPrimary": true },
+      { "name": "belly", "tonalDark": 0.2, "tonalLight": -0.15 },
+      { "name": "fin", "tonalDark": 0.24, "tonalLight": -0.06 },
+      { "name": "patch", "tonalDark": -0.12, "tonalLight": 0.15 },
+      { "name": "eye", "tonalDark": 0.34, "tonalLight": 0.05 },
+      { "name": "ink", "isInk": true }
+    ],
+    "face": {
+      "eyes": {
+        "material": "eye",
+        "center": [0.068, 0.026, 0.086],
+        "radii": [0.036, 0.036, 0.034],
+        "iris": { "material": "ink", "center": [0.088, 0.026, 0.09], "radii": [0.022, 0.024, 0.018] },
+        "happyArch": { "x": 0.07, "y": 0.03, "curve": 9.0, "halfW": 0.038, "thick": 0.015, "minZ": 0.055 },
+        "closedLine": { "x": 0.072, "y": 0.02, "halfW": 0.036, "thick": 0.013, "minZ": 0.055 }
+      }
+    },
+    "markings": [
+      { "kind": "belly", "material": "belly", "hipXMargin": -0.02, "chestXMargin": 0.08, "belowSpine": 0.05 },
+      { "kind": "stripe_sin", "space": "body", "material": "fin", "freqX": 0.0, "freqY": 22.0, "freqZ": 0.0, "maxX": -0.26, "threshold": 0.92 },
+      { "kind": "sphere_patch", "variants": ["calico"], "material": "patch", "joint": "chest", "offset": [-0.04, 0.05, 0.04], "radius": 0.12 },
+      { "kind": "sphere_patch", "variants": ["calico"], "material": "ink", "joint": "waist", "offset": [-0.06, 0.06, -0.05], "radius": 0.095 }
+    ]
+  },
+  "variants": {
+    "wakin": {
+      "label": { "en": "Wakin Red", "ja": "和金" },
+      "palettes": {
+        "day": {
+          "primary": [232, 86, 36], "highlight": [255, 162, 82], "shadow": [146, 44, 18],
+          "belly": [244, 212, 168], "fin": [248, 178, 132], "patch": [246, 232, 220],
+          "eye": [246, 236, 198], "ink": [20, 18, 22]
+        },
+        "night": {
+          "primary": [236, 110, 62], "highlight": [255, 186, 114], "shadow": [126, 48, 36],
+          "belly": [236, 222, 206], "fin": [244, 186, 152], "patch": [242, 238, 234],
+          "eye": [242, 238, 214], "ink": [20, 22, 32]
+        }
+      }
+    },
+    "demekin": {
+      "label": { "en": "Black Moor", "ja": "黒出目金" },
+      "palettes": {
+        "day": {
+          "primary": [42, 42, 52], "highlight": [88, 92, 112], "shadow": [18, 18, 26],
+          "belly": [168, 134, 72], "fin": [72, 74, 92], "patch": [196, 148, 76],
+          "eye": [224, 184, 76], "ink": [12, 12, 16]
+        }
+      }
+    },
+    "calico": {
+      "label": { "en": "Shubunkin", "ja": "朱文金" },
+      "palettes": {
+        "day": {
+          "primary": [216, 218, 224], "highlight": [244, 246, 250], "shadow": [134, 146, 168],
+          "belly": [236, 236, 240], "fin": [228, 192, 184], "patch": [228, 92, 44],
+          "eye": [238, 228, 192], "ink": [24, 24, 30]
+        }
+      }
+    }
+  },
+  "behavior": {
+    "default": "trot",
+    "supported": ["trot", "zoomies", "sit", "nap", "stretch"],
+    "cruiseSpeed": [0.45, 0.78],
+    "zoomiesSpeed": 1.65,
+    "minTurnRadius": 0.62,
+    "ballReaction": "curious",
+    "petGlyphs": ["o", "*", "+"],
+    "voiceGlyph": "o",
+    "sleepGlyph": ".",
+    "dayWeights": {
+      "morning": { "trot": 65, "zoomies": 15, "sit": 12, "stretch": 8 },
+      "day": { "trot": 62, "zoomies": 16, "sit": 14, "stretch": 8 },
+      "sunset": { "trot": 55, "sit": 25, "nap": 20 },
+      "night": { "trot": 40, "sit": 25, "nap": 35 }
+    }
+  }
+}

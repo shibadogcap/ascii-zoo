@@ -1,0 +1,53 @@
+# ascii-zoo
+
+`ascii-zoo`は、TypeScript版とRust版の`ascii-engine`で共通利用できる宣言的JSON形式の動物・背景データ集です。動物や背景の定義をJSONとして管理しているため、エンジン側のソースコードを変更せずに新しいキャラクターやシーンを追加できます。
+
+## 収録データ
+
+現在収録している動物データ（`animals/`）は次の4種類です。
+
+| ID | 名称 | 移動方式 | 主な特徴とバリエーション |
+| --- | --- | --- | --- |
+| `shiba` | 柴犬 | `quadruped` | 巻き尾と裏白模様を持つ柴犬（`aka`、`kuro`、`shiro`、`goma`） |
+| `cat` | 猫 | `quadruped` | S字尾と猫パンチ反応を持つ猫（`cha`、`kuro`、`shiro`、`mike`） |
+| `penguin` | ペンギン | `biped` | フリッパー翼とよちよち歩きを持つペンギン（`emperor`、`adelie`、`chick`） |
+| `goldfish` | 金魚 | `swim` | 背骨のうねりと扇状の尾びれを持つ金魚（`wakin`、`demekin`、`calico`） |
+
+背景データ（`backgrounds/`）は次の4種類を収録しています。
+
+| ID | 名称 | 空間種別 | 主な構成要素 |
+| --- | --- | --- | --- |
+| `outdoor` | 東京の空と丘 | `perspective_ground` | 太陽・月・雲・丘陵・天気連動エフェクト |
+| `blank` | シンプル無地 | `perspective_ground` | キャラクターの造形を引き立てる無地スタジオ |
+| `aquarium` | 水槽 | `open_volume` | 水面の波・光の筋・海藻・泡・砂底 |
+| `room` | 和室 | `perspective_ground` | 外の空を映す窓枠・畳・座布団・観葉植物・湯呑 |
+
+## エージェント向け制作基盤
+
+新しい動物や背景を追加する際は、`templates/`のひな形、`skills/`の手順書、および`tools/`のCLIを利用できます。全体ルールは`AGENTS.md`、動物制作ガイドは`skills/create-animal/SKILL.md`、背景制作ガイドは`skills/create-background/SKILL.md`をご確認ください。
+
+## よく使うコマンド
+
+検証、ひな形生成、TS・Rust双方でのプレビュー、統合パック生成を一連のコマンドで行えます。
+
+```bash
+# 全データのスキーマと構造を検証
+node tools/validate.mjs
+
+# 新しい動物や背景のひな形を作成
+node tools/scaffold.mjs animal fox --locomotion=quadruped --ja=狐
+node tools/scaffold.mjs background beach --ja=砂浜
+
+# TypeScriptヘッドレスエンジンで単体プレビュー
+node tools/preview.mjs --animal=penguin --variant=emperor --background=room --cols=80 --rows=24
+
+# Rustエンジンで複数匹のキャストプレビュー
+ascii-engine --zoo=. --cast=shiba:aka,cat:mike,penguin:emperor --background=outdoor --size=90x28 --still
+
+# WebおよびESM向け統合パックdist/の再生成
+node tools/build-pack.mjs
+```
+
+## ライセンス
+
+MIT Licenseのもとで公開しています。詳細は`LICENSE`ファイルをご確認ください。

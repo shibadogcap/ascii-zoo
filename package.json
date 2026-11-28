@@ -1,0 +1,38 @@
+{
+  "name": "ascii-zoo",
+  "version": "0.1.0",
+  "description": "Shared declarative 3D SDF animal and background definitions for ascii-engine (TypeScript & Rust)",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shibadogcap/ascii-zoo"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./pack.json": "./dist/zoo-pack.json"
+  },
+  "files": [
+    "animals",
+    "backgrounds",
+    "schemas",
+    "templates",
+    "tools",
+    "skills",
+    "dist",
+    "AGENTS.md",
+    "README.md"
+  ],
+  "scripts": {
+    "validate": "node tools/validate.mjs",
+    "build": "node tools/build-pack.mjs",
+    "preview": "node tools/preview.mjs",
+    "scaffold": "node tools/scaffold.mjs"
+  },
+  "keywords": ["ascii", "sdf", "zoo", "animals", "ascii-engine"]
+}

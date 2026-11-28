@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "custom_swim",
+  "label": { "en": "Custom Swimmer", "ja": "遊泳生物テンプレート" },
+  "description": "Minimal swimming creature template with undulating spine, pectoral/dorsal fins, and fan tailfin.",
+  "locomotion": "swim",
+  "defaultSize": 0.94,
+  "defaultVariant": "classic",
+  "bounds": { "boundRadius": 0.96, "midY": 0.44, "shadow": { "enabled": false } },
+  "rig": {
+    "spine": { "hip": [-0.24, 0.42], "chest": [0.14, 0.44], "head": [0.3, 0.45] },
+    "swim": {
+      "baseAltitude": 0.42,
+      "bobAmp": 0.08,
+      "bobFreq": 1.6,
+      "undulateFreq": 4.2,
+      "undulateAmp": 0.075,
+      "fins": [
+        { "attach": "waist", "a": [-0.02, 0.14, 0.0], "b": [-0.15, 0.26, 0.02], "ra": 0.032, "rb": 0.015, "waveAmp": 0.06 },
+        { "attach": "chest", "a": [0.02, -0.06, 0.1], "b": [-0.1, -0.14, 0.2], "ra": 0.03, "rb": 0.015, "mirrorZ": true, "waveAmp": 0.04 }
+      ]
+    }
+  },
+  "geometry": {
+    "parts": [
+      { "id": "body", "space": "body", "shape": "round_cone", "op": "smin", "k": 0.1, "a": { "joint": "hip" }, "b": { "joint": "chest" }, "ra": 0.12, "rb": 0.17 },
+      { "id": "skull", "space": "head", "shape": "ellipsoid", "op": "union", "center": [-0.01, 0.0, 0.0], "radii": [0.13, 0.12, 0.12] }
+    ],
+    "tail": { "kind": "fan_fin", "fanRays": 4, "length": 0.34, "spreadY": 0.22 }
+  },
+  "materials": {
+    "slots": [
+      { "name": "primary", "isPrimary": true },
+      { "name": "belly", "tonalDark": 0.2, "tonalLight": -0.15 },
+      { "name": "ink", "isInk": true }
+    ],
+    "face": {
+      "eyes": { "material": "ink", "center": [0.07, 0.025, 0.085], "radii": [0.032, 0.032, 0.03] }
+    },
+    "markings": [
+      { "kind": "belly", "material": "belly", "hipXMargin": -0.02, "chestXMargin": 0.08, "belowSpine": 0.05 }
+    ]
+  },
+  "variants": {
+    "classic": {
+      "label": { "en": "Classic", "ja": "基本" },
+      "palettes": {
+        "day": { "primary": [232, 92, 42], "belly": [244, 212, 168], "ink": [20, 18, 22] }
+      }
+    }
+  },
+  "behavior": {
+    "default": "trot",
+    "supported": ["trot", "zoomies", "sit", "nap", "stretch"],
+    "ballReaction": "curious"
+  }
+}

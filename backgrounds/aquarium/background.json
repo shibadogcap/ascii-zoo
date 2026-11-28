@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "id": "aquarium",
+  "label": { "en": "Aquarium", "ja": "水槽" },
+  "description": "Open underwater volume with shimmering water surface, caustic shafts, swaying seaweed, sand bed, and rising bubbles.",
+  "space": {
+    "kind": "open_volume",
+    "horizonY": 0.22,
+    "floorBottomY": 0.9,
+    "perspPow": 1.12,
+    "scaleRange": [0.56, 1.15]
+  },
+  "astronomy": {
+    "enabled": false,
+    "defaultLat": 35.6762,
+    "defaultLon": 139.6503,
+    "defaultTzOffsetMin": 540
+  },
+  "weather": {
+    "enabled": false,
+    "default": "clear"
+  },
+  "defaultTheme": "day",
+  "themes": {
+    "morning": {
+      "isDark": true,
+      "background": "#0c2c42",
+      "skyTop": [126, 206, 232],
+      "skyMid": [76, 164, 206],
+      "skyHorizon": [42, 118, 166],
+      "lightDir": [0.48, 0.78, 0.4],
+      "rimColor": [176, 236, 248],
+      "rimStrength": 0.44,
+      "monoInk": [224, 246, 252],
+      "monoMid": [132, 202, 224],
+      "monoMuted": [74, 138, 174],
+      "monoAccent": [244, 166, 96],
+      "celestial": [196, 246, 252],
+      "celestialGlow": [128, 204, 224],
+      "accentNear": [82, 186, 134],
+      "accentFar": [108, 168, 178],
+      "ground": [176, 166, 132],
+      "mote": [196, 244, 252],
+      "shadow": [6, 22, 34],
+      "ball": [246, 148, 88]
+    },
+    "day": {
+      "isDark": true,
+      "background": "#082238",
+      "skyTop": [112, 208, 236],
+      "skyMid": [64, 158, 204],
+      "skyHorizon": [34, 108, 158],
+      "lightDir": [-0.24, 0.86, 0.44],
+      "rimColor": [162, 234, 248],
+      "rimStrength": 0.46,
+      "monoInk": [222, 246, 254],
+      "monoMid": [126, 200, 226],
+      "monoMuted": [66, 132, 168],
+      "monoAccent": [246, 156, 86],
+      "celestial": [188, 244, 252],
+      "celestialGlow": [118, 198, 226],
+      "accentNear": [72, 182, 128],
+      "accentFar": [118, 166, 172],
+      "ground": [178, 168, 134],
+      "mote": [204, 246, 255],
+      "shadow": [5, 18, 30],
+      "ball": [248, 152, 86]
+    },
+    "night": {
+      "isDark": true,
+      "background": "#04111e",
+      "skyTop": [58, 114, 158],
+      "skyMid": [34, 78, 122],
+      "skyHorizon": [18, 48, 86],
+      "lightDir": [-0.36, 0.74, 0.52],
+      "rimColor": [134, 196, 242],
+      "rimStrength": 0.48,
+      "monoInk": [204, 228, 246],
+      "monoMid": [102, 152, 192],
+      "monoMuted": [52, 92, 132],
+      "monoAccent": [238, 146, 88],
+      "celestial": [156, 208, 242],
+      "celestialGlow": [76, 134, 178],
+      "accentNear": [52, 136, 106],
+      "accentFar": [82, 118, 142],
+      "ground": [112, 118, 114],
+      "mote": [168, 224, 248],
+      "shadow": [3, 9, 18],
+      "ball": [238, 158, 96]
+    },
+    "light": {
+      "isDark": false,
+      "background": "#e8f2f5",
+      "skyTop": [146, 192, 208],
+      "skyMid": [168, 204, 216],
+      "skyHorizon": [188, 216, 224],
+      "lightDir": [-0.28, 0.8, 0.52],
+      "rimColor": [236, 246, 248],
+      "rimStrength": 0.14,
+      "monoInk": [24, 48, 66],
+      "monoMid": [86, 126, 146],
+      "monoMuted": [134, 168, 184],
+      "monoAccent": [212, 98, 48],
+      "celestial": [108, 168, 192],
+      "celestialGlow": [156, 198, 214],
+      "accentNear": [72, 142, 108],
+      "accentFar": [126, 152, 156],
+      "ground": [152, 144, 122],
+      "mote": [96, 164, 188],
+      "shadow": [132, 156, 166],
+      "ball": [214, 92, 54]
+    }
+  },
+  "layers": [
+    { "type": "sky_gradient", "useTimeCurves": false, "densityTop": 0.3, "densityBottom": 0.08 },
+    { "type": "water_surface", "surfaceY": 0.12, "waveAmp": 0.7, "waveFreq": 0.28, "causticRays": true, "rayCount": 5, "colorSlot": "skyTop" },
+    {
+      "type": "seaweed",
+      "colorSlot": "accentNear",
+      "strands": [
+        { "x": 0.09, "height": 0.34, "swayFreq": 1.6, "swayAmp": 1.3, "phase": 0.4, "glyphs": ["(", ")"] },
+        { "x": 0.13, "height": 0.26, "swayFreq": 1.9, "swayAmp": 1.0, "phase": 1.4, "glyphs": ["(", ")"] },
+        { "x": 0.84, "height": 0.31, "swayFreq": 1.5, "swayAmp": 1.2, "phase": 2.2, "glyphs": ["(", ")"] },
+        { "x": 0.89, "height": 0.39, "swayFreq": 1.7, "swayAmp": 1.4, "phase": 0.9, "glyphs": ["(", ")"] }
+      ]
+    },
+    { "type": "ground_scatter", "densityFar": 0.008, "densityNear": 0.055, "glyphs": [".", ",", "o", ":"], "accentGlyph": "*", "accentChance": 0.05, "colorSlot": "ground" },
+    {
+      "type": "ascii_props",
+      "items": [
+        { "x": 0.18, "y": 0.91, "anchor": "bottom", "colorSlot": "accentFar", "depth": 93, "lines": ["  .--.  ", " /    \\ ", "/______\\"] },
+        { "x": 0.78, "y": 0.91, "anchor": "bottom", "colorSlot": "monoAccent", "depth": 93, "lines": [" \\ | / ", "  \\|/  ", " _/_\\_ "] }
+      ]
+    },
+    { "type": "motes", "count": 14, "glyphs": ["o", "."], "yRange": [0.16, 0.86], "drift": "bubble", "speed": 1.0, "colorSlot": "mote" }
+  ]
+}

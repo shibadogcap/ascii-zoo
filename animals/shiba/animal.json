@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "id": "shiba",
+  "label": { "en": "Shiba Inu", "ja": "柴犬" },
+  "description": "Double-coated Japanese Shiba Inu with curled tail, urajiro cream markings, and four traditional coat colors.",
+  "locomotion": "quadruped",
+  "defaultSize": 1.0,
+  "defaultVariant": "aka",
+  "bounds": {
+    "boundRadius": 0.96,
+    "midY": 0.46,
+    "napMidYDrop": 0.16,
+    "hitRadius": 0.5,
+    "overlapRadius": 0.7,
+    "shadow": {
+      "enabled": true,
+      "rxMin": 0.24,
+      "rxSpan": 0.24,
+      "ryMin": 0.09,
+      "rySpan": 0.08
+    }
+  },
+  "accessories": {
+    "collar": {
+      "enabledByDefault": true,
+      "material": "collar",
+      "bellMaterial": "bell",
+      "radius": 0.132,
+      "halfWidth": 0.032,
+      "bellRadius": 0.032,
+      "bellOffset": 0.135,
+      "maxBoundDist2": 0.09
+    }
+  },
+  "rig": {
+    "pawY": 0.035,
+    "spine": {
+      "hip": [-0.3, 0.46],
+      "chest": [0.22, 0.5],
+      "head": [0.38, 0.76],
+      "waistArch": 0.014,
+      "neckT": 0.52,
+      "tailBaseOffset": [-0.13, 0.07],
+      "bendHipZ": -0.12,
+      "bendWaistZ": -0.04,
+      "bendChestZ": 0.09,
+      "bendHeadZ": 0.26,
+      "headYawScale": 1.15,
+      "baseHeadPitch": 0.03,
+      "breathFreq": 2.8,
+      "napBreathFreq": 1.8,
+      "breathAmp": 0.005
+    },
+    "quadruped": {
+      "sockets": [
+        [0.305, 0.088],
+        [0.305, -0.088],
+        [-0.31, 0.092],
+        [-0.31, -0.092]
+      ],
+      "frontRootOffset": [0.075, -0.035, 0.088],
+      "hindRootOffset": [-0.01, -0.02, 0.092],
+      "frontLengths": [0.23, 0.245],
+      "frontMinMidY": 0.055,
+      "hindLengths": {
+        "femurStand": 0.195,
+        "femurFold": 0.165,
+        "tibia": 0.185,
+        "metatarsal": 0.195
+      },
+      "legRadii": {
+        "frontUpper": [0.068, 0.048],
+        "frontLower": [0.046, 0.036],
+        "hindUpper": [0.095, 0.064],
+        "hindMid": [0.058, 0.042],
+        "hindLower": [0.04, 0.034],
+        "paw": [0.052, 0.032, 0.038],
+        "pawForwardOffset": 0.025,
+        "blendK": 0.05,
+        "hideOnNap": false
+      },
+      "sitFrontX": 0.21,
+      "sitHindX": -0.03,
+      "napFrontX": 0.35,
+      "napHindX": -0.14,
+      "stretchFrontX": 0.51,
+      "stretchHindX": -0.34
+    },
+    "poses": {
+      "sit": { "hip": [-0.25, 0.19], "chest": [0.09, 0.46], "head": [0.22, 0.74], "headPitch": 0.05 },
+      "nap": { "hip": [-0.26, 0.16], "chest": [0.18, 0.18], "head": [0.37, 0.24], "headPitch": -0.14 },
+      "sniff": { "chest": [0.25, 0.42], "head": [0.48, 0.24], "headPitch": -0.56, "bobFreq": 9.5, "bobAmp": 0.01 },
+      "dip": { "chest": [0.22, 0.43], "head": [0.47, 0.25], "headPitch": -0.56 },
+      "stretch": { "hip": [-0.32, 0.53], "chest": [0.18, 0.24], "head": [0.38, 0.36], "headPitch": 0.22 }
+    }
+  },
+  "geometry": {
+    "headBoundR2": 0.34,
+    "headBlendK": 0.055,
+    "parts": [
+      {
+        "id": "back",
+        "space": "body",
+        "shape": "round_cone",
+        "op": "smin",
+        "k": 0.11,
+        "a": { "joint": "hip" },
+        "b": { "joint": "waist" },
+        "ra": 0.15,
+        "rb": 0.145
+      },
+      {
+        "id": "chest",
+        "space": "body",
+        "shape": "round_cone",
+        "op": "smin",
+        "k": 0.11,
+        "a": { "joint": "waist" },
+        "b": { "joint": "chest" },
+        "ra": 0.148,
+        "rb": 0.175
+      },
+      {
+        "id": "brisket",
+        "space": "body",
+        "shape": "ellipsoid",
+        "op": "smin",
+        "k": 0.09,
+        "center": { "joint": "chest", "offset": [0.07, -0.04, 0.0] },
+        "radii": [0.14, 0.145, 0.14]
+      },
+      {
+        "id": "neck",
+        "space": "body",
+        "shape": "round_cone",
+        "op": "smin",
+        "k": 0.09,
+        "a": { "joint": "chest", "offset": [0.02, 0.02, 0.0] },
+        "b": { "joint": "head", "offset": [-0.02, -0.04, 0.0] },
+        "ra": 0.145,
+        "rb": 0.118
+      },
+      {
+        "id": "skull",
+        "space": "head",
+        "shape": "ellipsoid",
+        "op": "union",
+        "center": [-0.01, 0.01, 0.0],
+        "radii": [0.162, 0.142, 0.165]
+      },
+      {
+        "id": "cheek",
+        "space": "head",
+        "shape": "ellipsoid",
+        "op": "smin",
+        "k": 0.075,
+        "mirrorZ": true,
+        "center": [0.01, -0.045, 0.092],
+        "radii": [0.105, 0.088, 0.094]
+      },
+      {
+        "id": "snout",
+        "space": "head",
+        "shape": "round_cone",
+        "op": "smin",
+        "k": 0.052,
+        "a": [0.06, -0.028, 0.0],
+        "b": [0.265, -0.036, 0.0],
+        "ra": 0.092,
+        "rb": 0.045
+      },
+      {
+        "id": "jaw",
+        "space": "head",
+        "shape": "round_cone",
+        "op": "smin",
+        "k": 0.035,
+        "a": [0.07, -0.068, 0.0],
+        "b": [0.225, -0.072, 0.0],
+        "ra": 0.062,
+        "rb": 0.034
+      },
+      {
+        "id": "nose",
+        "space": "head",
+        "shape": "ellipsoid",
+        "op": "union",
+        "center": [0.285, -0.024, 0.0],
+        "radii": [0.034, 0.026, 0.034]
+      },
+      {
+        "id": "tongue",
+        "space": "head",
+        "shape": "round_cone",
+        "op": "union",
+        "when": "tongue",
+        "a": [0.18, -0.075, 0.0],
+        "b": [0.225, -0.09, 0.0],
+        "dynamicB": [0.0, -0.072, 0.0],
+        "ra": 0.024,
+        "rb": 0.02
+      },
+      {
+        "id": "ear",
+        "space": "ear",
+        "shape": "round_cone",
+        "op": "smin",
+        "k": 0.028,
+        "mirrorZ": true,
+        "pivot": [-0.015, 0.1, 0.106],
+        "scale": [1.4, 1.0, 1.0],
+        "a": [0.0, 0.0, 0.0],
+        "b": [0.035, 0.145, 0.04],
+        "ra": 0.072,
+        "rb": 0.018,
+        "carve": {
+          "shape": "ellipsoid",
+          "center": [0.038, 0.058, 0.008],
+          "radii": [0.028, 0.062, 0.034]
+        }
+      }
+    ],
+    "tail": {
+      "kind": "curled",
+      "segments": 7,
+      "radiusStart": 0.062,
+      "radiusEnd": 0.038,
+      "blendK": 0.045,
+      "curlRadiusX": 0.16,
+      "curlRadiusY": 0.16,
+      "centerOffsetX": -0.05,
+      "centerOffsetY": 0.19,
+      "startAngle": -1.319469,
+      "sweepAngle": 4.900885,
+      "shrinkRate": 0.28,
+      "napCurl": 0.22,
+      "basePitch": 0.06,
+      "wagZBias": 0.04,
+      "wagZAmp": 0.2,
+      "boundR2": 0.16
+    }
+  },
+  "materials": {
+    "slots": [
+      { "name": "primary", "isPrimary": true },
+      { "name": "urajiro", "tonalDark": 0.18, "tonalLight": -0.17 },
+      { "name": "earInner", "tonalDark": -0.14, "tonalLight": -0.1 },
+      { "name": "ink", "isInk": true },
+      { "name": "brow", "tonalDark": 0.24, "tonalLight": -0.22 },
+      { "name": "collar", "tonalDark": 0.14, "tonalLight": 0.22 },
+      { "name": "bell", "tonalDark": 0.26, "tonalLight": 0.26 },
+      { "name": "tongue", "tonalDark": 0.1, "tonalLight": 0.1 }
+    ],
+    "face": {
+      "nose": { "material": "ink", "center": [0.285, -0.024, 0.0], "radii": [0.042, 0.034, 0.042] },
+      "eyes": {
+        "material": "ink",
+        "center": [0.118, 0.024, 0.084],
+        "radii": [0.034, 0.034, 0.036],
+        "happyArch": { "x": 0.112, "y": 0.028, "curve": 9.5, "halfW": 0.045, "thick": 0.018, "minZ": 0.05 },
+        "closedLine": { "x": 0.115, "y": 0.018, "halfW": 0.042, "thick": 0.014, "minZ": 0.05 }
+      },
+      "mouth": { "xRange": [0.14, 0.25], "yBase": 0.068, "slope": 0.12, "xRef": 0.19, "thick": 0.012, "zRange": [0.03, 1.0] },
+      "brow": { "material": "brow", "center": [0.098, 0.074, 0.066], "radius": 0.024, "radiusOverrides": { "kuro": 0.036 }, "yScale": 0.72 },
+      "earInner": { "material": "earInner", "pivot": [-0.015, 0.1, 0.106], "yRange": [0.015, 0.13], "minX": 0.002, "maxAbsZ": 0.045 }
+    },
+    "markings": [
+      { "kind": "head_plane", "material": "urajiro", "minX": -0.08, "yCut": -0.008, "ySlope": 0.04, "xRef": 0.05, "below": true },
+      { "kind": "paws", "material": "urajiro", "maxY": 0.18, "maxNap": 0.6 },
+      { "kind": "chest_front", "material": "urajiro", "chestXOffset": 0.04, "headYMargin": 0.05, "minY": 0.14 },
+      { "kind": "belly", "material": "urajiro", "hipXMargin": -0.04, "chestXMargin": 0.14, "belowSpine": 0.065 },
+      { "kind": "tail_outer", "material": "urajiro", "minBaseDist": 0.14, "outerRadiusScale": 0.14 }
+    ]
+  },
+  "variants": {
+    "aka": {
+      "label": { "en": "Red", "ja": "赤柴" },
+      "palettes": {
+        "morning": {
+          "primary": [194, 102, 48], "highlight": [228, 146, 82], "shadow": [118, 56, 22],
+          "urajiro": [156, 134, 108], "earInner": [164, 108, 88], "ink": [30, 24, 20],
+          "brow": [176, 148, 116], "collar": [172, 46, 42], "bell": [190, 144, 36], "tongue": [196, 96, 106]
+        },
+        "day": {
+          "primary": [186, 98, 42], "highlight": [216, 134, 70], "shadow": [118, 56, 22],
+          "urajiro": [156, 134, 108], "earInner": [164, 108, 88], "ink": [30, 24, 20],
+          "brow": [176, 148, 116], "collar": [172, 46, 42], "bell": [190, 144, 36], "tongue": [196, 96, 106]
+        },
+        "sunset": {
+          "primary": [236, 138, 72], "highlight": [255, 204, 134], "shadow": [126, 56, 48],
+          "urajiro": [248, 222, 194], "earInner": [228, 148, 128], "ink": [42, 22, 32],
+          "brow": [252, 230, 202], "collar": [226, 66, 74], "bell": [252, 208, 96], "tongue": [240, 120, 134]
+        },
+        "night": {
+          "primary": [214, 142, 86], "highlight": [246, 196, 146], "shadow": [118, 74, 52],
+          "urajiro": [234, 228, 218], "earInner": [206, 152, 138], "ink": [32, 28, 36],
+          "brow": [242, 236, 224], "collar": [214, 78, 74], "bell": [242, 206, 102], "tongue": [224, 126, 140]
+        }
+      }
+    },
+    "kuro": {
+      "label": { "en": "Black", "ja": "黒柴" },
+      "palettes": {
+        "morning": {
+          "primary": [42, 38, 36], "highlight": [78, 72, 66], "shadow": [20, 18, 18],
+          "urajiro": [160, 124, 84], "earInner": [104, 82, 66], "ink": [14, 12, 12],
+          "brow": [196, 150, 94], "collar": [176, 50, 44], "bell": [194, 148, 38], "tongue": [196, 96, 106]
+        },
+        "day": {
+          "primary": [42, 38, 36], "highlight": [78, 72, 66], "shadow": [20, 18, 18],
+          "urajiro": [160, 124, 84], "earInner": [104, 82, 66], "ink": [14, 12, 12],
+          "brow": [196, 150, 94], "collar": [176, 50, 44], "bell": [194, 148, 38], "tongue": [196, 96, 106]
+        },
+        "sunset": {
+          "primary": [98, 82, 98], "highlight": [156, 126, 140], "shadow": [48, 36, 54],
+          "urajiro": [236, 188, 140], "earInner": [170, 118, 114], "ink": [28, 18, 30],
+          "brow": [248, 206, 152], "collar": [228, 72, 78], "bell": [252, 208, 96], "tongue": [240, 122, 136]
+        },
+        "night": {
+          "primary": [116, 118, 128], "highlight": [172, 176, 188], "shadow": [56, 60, 72],
+          "urajiro": [216, 190, 156], "earInner": [156, 132, 120], "ink": [24, 24, 32],
+          "brow": [236, 208, 166], "collar": [216, 80, 76], "bell": [244, 208, 104], "tongue": [224, 126, 140]
+        }
+      }
+    },
+    "shiro": {
+      "label": { "en": "Cream", "ja": "白柴" },
+      "palettes": {
+        "morning": {
+          "primary": [132, 116, 98], "highlight": [158, 142, 124], "shadow": [92, 80, 66],
+          "urajiro": [118, 106, 92], "earInner": [162, 124, 106], "ink": [32, 26, 22],
+          "brow": [146, 132, 116], "collar": [52, 108, 84], "bell": [188, 144, 38], "tongue": [196, 98, 108]
+        },
+        "day": {
+          "primary": [132, 116, 98], "highlight": [158, 142, 124], "shadow": [92, 80, 66],
+          "urajiro": [118, 106, 92], "earInner": [162, 124, 106], "ink": [32, 26, 22],
+          "brow": [146, 132, 116], "collar": [52, 108, 84], "bell": [188, 144, 38], "tongue": [196, 98, 108]
+        },
+        "sunset": {
+          "primary": [240, 214, 196], "highlight": [255, 240, 224], "shadow": [166, 130, 124],
+          "urajiro": [252, 236, 222], "earInner": [234, 174, 158], "ink": [58, 36, 44],
+          "brow": [255, 244, 230], "collar": [84, 166, 134], "bell": [252, 208, 96], "tongue": [240, 124, 138]
+        },
+        "night": {
+          "primary": [218, 222, 226], "highlight": [244, 248, 252], "shadow": [138, 146, 158],
+          "urajiro": [240, 244, 248], "earInner": [214, 186, 180], "ink": [48, 48, 58],
+          "brow": [248, 250, 254], "collar": [88, 166, 136], "bell": [242, 206, 102], "tongue": [224, 128, 142]
+        }
+      }
+    },
+    "goma": {
+      "label": { "en": "Sesame", "ja": "胡麻柴" },
+      "palettes": {
+        "morning": {
+          "primary": [134, 74, 40], "highlight": [178, 104, 56], "shadow": [62, 40, 28],
+          "urajiro": [152, 128, 102], "earInner": [136, 94, 74], "ink": [24, 18, 16],
+          "brow": [174, 144, 108], "collar": [170, 52, 44], "bell": [188, 142, 36], "tongue": [196, 96, 106]
+        },
+        "day": {
+          "primary": [134, 74, 40], "highlight": [178, 104, 56], "shadow": [62, 40, 28],
+          "urajiro": [152, 128, 102], "earInner": [136, 94, 74], "ink": [24, 18, 16],
+          "brow": [174, 144, 108], "collar": [170, 52, 44], "bell": [188, 142, 36], "tongue": [196, 96, 106]
+        },
+        "sunset": {
+          "primary": [206, 110, 64], "highlight": [244, 164, 104], "shadow": [96, 48, 46],
+          "urajiro": [240, 208, 180], "earInner": [204, 136, 116], "ink": [38, 22, 28],
+          "brow": [246, 216, 186], "collar": [226, 70, 76], "bell": [252, 208, 96], "tongue": [240, 120, 134]
+        },
+        "night": {
+          "primary": [186, 118, 76], "highlight": [228, 168, 118], "shadow": [86, 62, 56],
+          "urajiro": [226, 214, 198], "earInner": [188, 144, 128], "ink": [30, 26, 34],
+          "brow": [236, 220, 198], "collar": [214, 82, 76], "bell": [242, 206, 102], "tongue": [224, 126, 140]
+        }
+      }
+    }
+  },
+  "behavior": {
+    "default": "trot",
+    "supported": ["trot", "zoomies", "sit", "nap", "sniff", "stretch", "kyohi"],
+    "cruiseSpeed": [0.55, 0.83],
+    "zoomiesSpeed": 1.85,
+    "minTurnRadius": 0.82,
+    "ballReaction": "fetch",
+    "petGlyphs": ["*", "+", "o"],
+    "voiceGlyph": "wan",
+    "sleepGlyph": "z",
+    "dayWeights": {
+      "morning": { "trot": 50, "zoomies": 15, "sniff": 20, "sit": 10, "stretch": 5 },
+      "day": { "trot": 48, "zoomies": 14, "sit": 18, "sniff": 14, "stretch": 6 },
+      "sunset": { "trot": 35, "sit": 35, "sniff": 15, "nap": 10, "stretch": 5 },
+      "night": { "nap": 72, "sit": 16, "trot": 12 }
+    }
+  }
+}

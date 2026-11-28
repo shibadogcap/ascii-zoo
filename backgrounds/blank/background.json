@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "blank",
+  "label": { "en": "Minimal Studio", "ja": "シンプル無地" },
+  "description": "Clean uncluttered ground studio backdrop highlighting character silhouettes across five time palettes.",
+  "space": {
+    "kind": "perspective_ground",
+    "horizonY": 0.45,
+    "floorBottomY": 0.89,
+    "perspPow": 1.38,
+    "scaleRange": [0.42, 1.2]
+  },
+  "astronomy": {
+    "enabled": false,
+    "defaultLat": 35.6762,
+    "defaultLon": 139.6503,
+    "defaultTzOffsetMin": 540
+  },
+  "weather": {
+    "enabled": false,
+    "default": "clear"
+  },
+  "defaultTheme": "day",
+  "themes": {
+    "morning": {
+      "isDark": false,
+      "background": "#f5f0e8",
+      "lightDir": [0.58, 0.52, 0.62],
+      "rimColor": [248, 210, 168],
+      "rimStrength": 0.24,
+      "monoInk": [38, 36, 42],
+      "monoMid": [112, 108, 106],
+      "monoMuted": [168, 160, 152],
+      "monoAccent": [196, 104, 52],
+      "ground": [168, 158, 144],
+      "shadow": [152, 144, 134],
+      "ball": [186, 78, 52]
+    },
+    "day": {
+      "isDark": false,
+      "background": "#f4f6f3",
+      "lightDir": [-0.34, 0.78, 0.52],
+      "rimColor": [255, 250, 238],
+      "rimStrength": 0.2,
+      "monoInk": [28, 36, 46],
+      "monoMid": [96, 108, 122],
+      "monoMuted": [150, 164, 176],
+      "monoAccent": [186, 98, 42],
+      "ground": [152, 162, 152],
+      "shadow": [140, 150, 144],
+      "ball": [192, 76, 52]
+    },
+    "sunset": {
+      "isDark": true,
+      "background": "#1a121f",
+      "lightDir": [-0.56, 0.34, 0.36],
+      "rimColor": [255, 174, 96],
+      "rimStrength": 0.48,
+      "monoInk": [248, 224, 200],
+      "monoMid": [192, 142, 138],
+      "monoMuted": [136, 92, 100],
+      "monoAccent": [244, 152, 84],
+      "ground": [116, 74, 86],
+      "shadow": [10, 6, 14],
+      "ball": [250, 194, 92]
+    },
+    "night": {
+      "isDark": true,
+      "background": "#0b101b",
+      "lightDir": [-0.46, 0.68, 0.56],
+      "rimColor": [174, 208, 248],
+      "rimStrength": 0.42,
+      "monoInk": [228, 232, 240],
+      "monoMid": [142, 154, 176],
+      "monoMuted": [82, 94, 118],
+      "monoAccent": [224, 156, 94],
+      "ground": [62, 74, 98],
+      "shadow": [5, 7, 13],
+      "ball": [236, 166, 92]
+    },
+    "light": {
+      "isDark": false,
+      "background": "#f5f2ea",
+      "lightDir": [-0.34, 0.72, 0.6],
+      "rimColor": [245, 242, 234],
+      "rimStrength": 0.08,
+      "monoInk": [34, 30, 26],
+      "monoMid": [108, 100, 90],
+      "monoMuted": [172, 164, 150],
+      "monoAccent": [186, 98, 42],
+      "ground": [180, 172, 158],
+      "shadow": [156, 146, 132],
+      "ball": [176, 82, 54]
+    }
+  },
+  "layers": []
+}
