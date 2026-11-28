@@ -59,13 +59,13 @@
       "gait": {
         "mode": "bound",
         "boundCycleSec": 0.58,
-        "boundHeight": 0.42,
-        "boundPitchAmp": 0.3,
+        "boundHeight": 0.3,
+        "boundPitchAmp": 0.28,
         "boundCrouch": 0.06,
         "boundLeadLag": 0.02,
         "boundFlightDuty": 0.62,
         "boundStride": 1.15,
-        "boundSpineFlex": 0.14
+        "boundSpineFlex": 0.15
       },
       "legRadii": {
         "frontUpper": [0.052, 0.038],

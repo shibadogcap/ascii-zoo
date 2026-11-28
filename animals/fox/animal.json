@@ -84,13 +84,13 @@
         "tetherRadius": 0.3,
         "gallopThreshold": 1.65,
         "boundCycleSec": 0.5,
-        "boundHeight": 0.2,
+        "boundHeight": 0.15,
         "boundPitchAmp": 0.17,
         "boundCrouch": 0.025,
-        "boundLeadLag": 0.14,
+        "boundLeadLag": 0.12,
         "boundFlightDuty": 0.54,
         "boundStride": 1.12,
-        "boundSpineFlex": 0.1
+        "boundSpineFlex": 0.12
       },
       "legRadii": {
         "frontUpper": [0.05, 0.034],

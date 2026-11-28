@@ -71,13 +71,13 @@
       "gait": {
         "gallopThreshold": 1.55,
         "boundCycleSec": 0.52,
-        "boundHeight": 0.18,
+        "boundHeight": 0.14,
         "boundPitchAmp": 0.16,
         "boundCrouch": 0.025,
-        "boundLeadLag": 0.14,
+        "boundLeadLag": 0.12,
         "boundFlightDuty": 0.54,
-        "boundStride": 1.08,
-        "boundSpineFlex": 0.08
+        "boundStride": 1.06,
+        "boundSpineFlex": 0.11
       },
       "legRadii": {
         "frontUpper": [0.068, 0.048],
