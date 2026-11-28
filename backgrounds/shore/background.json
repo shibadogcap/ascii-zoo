@@ -5,20 +5,20 @@
   "description": "Depth-layered amphibious coastal stage with background sky, hills, sandy shoreline, perchable pier structures, foreground underwater cutaway, and swaying sea reeds.",
   "space": {
     "kind": "perspective_ground",
-    "horizonY": 0.34,
-    "floorBottomY": 0.92,
+    "horizonY": 0.3,
+    "floorBottomY": 0.96,
     "perspPow": 1.08,
     "scaleRange": [0.46, 1.24],
     "water": {
       "mode": "front",
-      "surfaceY": 0.57,
-      "shoreZ": 0.44,
-      "shoreWaveAmp": 0.045,
-      "depthRange": [0.6, 0.9]
+      "surfaceY": 0.5,
+      "shoreZ": 0.38,
+      "shoreWaveAmp": 0.032,
+      "depthRange": [0.54, 0.97]
     },
     "perches": [
-      { "id": "bollard", "x": 0.16, "z": 0.28, "y": 0.36, "width": 0.09, "kinds": ["bird"] },
-      { "id": "shore_rock", "x": 0.84, "z": 0.34, "y": 0.44, "width": 0.11, "kinds": ["bird", "jump"] }
+      { "id": "bollard", "x": 0.16, "z": 0.24, "y": 0.33, "width": 0.09, "kinds": ["bird"] },
+      { "id": "shore_rock", "x": 0.84, "z": 0.29, "y": 0.405, "width": 0.11, "kinds": ["bird", "jump"] }
     ]
   },
   "astronomy": {
@@ -179,10 +179,10 @@
       "type": "seaweed",
       "colorSlot": "accentNear",
       "strands": [
-        { "x": 0.12, "height": 0.2, "swayFreq": 1.6, "swayAmp": 1.1, "phase": 0.5, "glyphs": ["(", ")"], "z": 0.72 },
-        { "x": 0.89, "height": 0.22, "swayFreq": 1.8, "swayAmp": 1.1, "phase": 1.7, "glyphs": ["(", ")"], "z": 0.7 },
-        { "x": 0.07, "height": 0.23, "swayFreq": 1.4, "swayAmp": 1.2, "phase": 0.2, "glyphs": ["(", ")"], "foreground": true },
-        { "x": 0.93, "height": 0.26, "swayFreq": 1.5, "swayAmp": 1.3, "phase": 2.1, "glyphs": ["(", ")"], "foreground": true }
+        { "x": 0.12, "height": 0.26, "swayFreq": 1.6, "swayAmp": 1.1, "phase": 0.5, "glyphs": ["(", ")"], "z": 0.72 },
+        { "x": 0.89, "height": 0.28, "swayFreq": 1.8, "swayAmp": 1.1, "phase": 1.7, "glyphs": ["(", ")"], "z": 0.7 },
+        { "x": 0.07, "height": 0.31, "swayFreq": 1.4, "swayAmp": 1.2, "phase": 0.2, "glyphs": ["(", ")"], "foreground": true },
+        { "x": 0.93, "height": 0.34, "swayFreq": 1.5, "swayAmp": 1.3, "phase": 2.1, "glyphs": ["(", ")"], "foreground": true }
       ]
     },
     {
@@ -190,10 +190,10 @@
       "items": [
         {
           "x": 0.16,
-          "y": 0.49,
+          "y": 0.45,
           "anchor": "bottom",
           "colorSlot": "monoMid",
-          "z": 0.28,
+          "z": 0.24,
           "lines": [
             " ___ ",
             "|===|",
@@ -203,10 +203,10 @@
         },
         {
           "x": 0.84,
-          "y": 0.53,
+          "y": 0.49,
           "anchor": "bottom",
           "colorSlot": "monoMuted",
-          "z": 0.34,
+          "z": 0.29,
           "lines": [
             "  .----.  ",
             " / :  . \\ ",
@@ -215,7 +215,7 @@
         },
         {
           "x": 0.11,
-          "y": 0.97,
+          "y": 0.98,
           "anchor": "bottom",
           "colorSlot": "accentFar",
           "foreground": true,
@@ -223,7 +223,7 @@
         }
       ]
     },
-    { "type": "motes", "count": 12, "glyphs": ["o", "."], "yRange": [0.6, 0.88], "drift": "bubble", "speed": 0.95, "colorSlot": "mote" },
+    { "type": "motes", "count": 14, "glyphs": ["o", "."], "yRange": [0.56, 0.93], "drift": "bubble", "speed": 0.95, "colorSlot": "mote" },
     { "type": "precipitation" }
   ]
 }

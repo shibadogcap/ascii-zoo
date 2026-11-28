@@ -69,14 +69,14 @@
         "metatarsal": 0.195
       },
       "gait": {
-        "gallopThreshold": 1.38,
-        "boundCycleSec": 0.44,
-        "boundHeight": 0.24,
-        "boundPitchAmp": 0.2,
+        "gallopThreshold": 1.55,
+        "boundCycleSec": 0.52,
+        "boundHeight": 0.18,
+        "boundPitchAmp": 0.16,
         "boundCrouch": 0.025,
         "boundLeadLag": 0.14,
         "boundFlightDuty": 0.54,
-        "boundStride": 1.12,
+        "boundStride": 1.08,
         "boundSpineFlex": 0.08
       },
       "legRadii": {
@@ -389,7 +389,7 @@
     "default": "trot",
     "supported": ["trot", "zoomies", "sit", "nap", "sniff", "stretch", "kyohi"],
     "cruiseSpeed": [0.68, 1.04],
-    "zoomiesSpeed": 2.05,
+    "zoomiesSpeed": 2.85,
     "minTurnRadius": 0.82,
     "paceVariation": 0.24,
     "burstChance": 0.16,

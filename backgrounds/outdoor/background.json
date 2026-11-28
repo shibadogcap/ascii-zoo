@@ -8,11 +8,7 @@
     "horizonY": 0.45,
     "floorBottomY": 0.89,
     "perspPow": 1.38,
-    "scaleRange": [0.42, 1.24],
-    "perches": [
-      { "id": "stump", "x": 0.16, "z": 0.46, "y": 0.515, "width": 0.1, "kinds": ["bird", "jump"] },
-      { "id": "post", "x": 0.85, "z": 0.24, "y": 0.35, "width": 0.08, "kinds": ["bird"] }
-    ]
+    "scaleRange": [0.42, 1.24]
   },
   "astronomy": {
     "enabled": true,
@@ -162,54 +158,6 @@
       "fillNear": [":", ";"]
     },
     { "type": "ground_scatter", "densityFar": 0.006, "densityNear": 0.055, "glyphs": ["'", "\"", ".", ","], "accentGlyph": "*", "accentChance": 0.06, "colorSlot": "ground" },
-    {
-      "type": "ascii_props",
-      "items": [
-        {
-          "x": 0.16,
-          "y": 0.62,
-          "anchor": "bottom",
-          "colorSlot": "monoMuted",
-          "z": 0.46,
-          "lines": [
-            " .----. ",
-            "/ :  : \\",
-            "| .  . |",
-            "|_|__|_|"
-          ]
-        },
-        {
-          "x": 0.85,
-          "y": 0.52,
-          "anchor": "bottom",
-          "colorSlot": "monoMid",
-          "z": 0.24,
-          "lines": [
-            "+---+",
-            "|===|",
-            " | | ",
-            " | | ",
-            "_|_|_"
-          ]
-        },
-        {
-          "x": 0.06,
-          "y": 0.98,
-          "anchor": "bottom",
-          "colorSlot": "accentNear",
-          "foreground": true,
-          "lines": ["\\|/", "|||"]
-        },
-        {
-          "x": 0.94,
-          "y": 0.98,
-          "anchor": "bottom",
-          "colorSlot": "accentNear",
-          "foreground": true,
-          "lines": ["\\|/", "|||"]
-        }
-      ]
-    },
     { "type": "motes", "count": 9, "glyphs": ["*", "."], "themes": ["night"], "yRange": [0.46, 0.84], "drift": "firefly", "speed": 1.0, "colorSlot": "mote" },
     { "type": "precipitation" }
   ]
