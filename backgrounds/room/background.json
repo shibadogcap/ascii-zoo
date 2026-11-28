@@ -8,7 +8,7 @@
     "horizonY": 0.42,
     "floorBottomY": 0.9,
     "perspPow": 1.35,
-    "scaleRange": [0.46, 1.2]
+    "scaleRange": [0.46, 1.24]
   },
   "astronomy": {
     "enabled": true,
@@ -125,14 +125,56 @@
       "type": "room_frame",
       "wallBottomY": 0.42,
       "floorPattern": "tatami",
-      "window": { "x0": 0.28, "x1": 0.72, "y0": 0.07, "y1": 0.34, "mullions": true, "showSky": true }
+      "window": { "x0": 0.34, "x1": 0.81, "y0": 0.12, "y1": 0.4, "mullions": true, "showSky": true }
     },
     {
       "type": "ascii_props",
       "items": [
-        { "x": 0.12, "y": 0.41, "anchor": "bottom", "colorSlot": "accentNear", "depth": 91, "lines": ["  \\|/  ", " --*-- ", " |___| "] },
-        { "x": 0.38, "y": 0.72, "anchor": "center", "colorSlot": "monoAccent", "depth": 92, "lines": [" .-----. ", "(_______)"] },
-        { "x": 0.85, "y": 0.56, "anchor": "center", "colorSlot": "monoMid", "depth": 92, "lines": ["  ~ ", " [_]"] }
+        {
+          "x": 0.24,
+          "y": 0.72,
+          "anchor": "center",
+          "colorSlot": "monoAccent",
+          "depth": 92,
+          "lines": [
+            "  .-----------.  ",
+            " /  .-------.  \\ ",
+            "(  (    o    )  )",
+            " \\__'-------'__/ ",
+            "*'             '*"
+          ]
+        },
+        {
+          "x": 0.76,
+          "y": 0.7,
+          "anchor": "center",
+          "colorSlot": "monoMid",
+          "depth": 91.5,
+          "lines": [
+            "      ~     ~      ",
+            "   .---.   (_)     ",
+            "  ( o )=   |_|     ",
+            " .----------------.",
+            "|__________________|",
+            " ||              || "
+          ]
+        },
+        {
+          "x": 0.865,
+          "y": 0.49,
+          "anchor": "bottom",
+          "themes": ["sunset", "night"],
+          "colorSlot": "mote",
+          "depth": 91,
+          "lines": [
+            " .---. ",
+            " | * | ",
+            " | : | ",
+            " '---' ",
+            " || || ",
+            "/_____\\"
+          ]
+        }
       ]
     },
     { "type": "motes", "count": 10, "glyphs": [".", "'"], "yRange": [0.16, 0.78], "drift": "dust", "speed": 0.8, "colorSlot": "mote" }

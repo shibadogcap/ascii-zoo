@@ -14,7 +14,7 @@
 | `goldfish` | 金魚 | `swim` | 背骨のうねりと扇状の尾びれを持つ金魚（`wakin`、`demekin`、`calico`） |
 | `fox` | 狐 | `quadruped` | 細身の体・尖った鼻先・白い尾先のふさふさ尾を持つ狐（`aka`、`yuki`、`gin`） |
 | `owl` | フクロウ | `hover` | 丸い頭・大きな目・羽ばたく翼と止まり脚を持つフクロウ（`mori`、`shiro`、`mimizuku`） |
-| `rabbit` | ウサギ | `quadruped` | 長い立ち耳・丸い尻尾と跳躍行動を持つウサギ（`shiro`、`chairo`、`kuro`） |
+| `rabbit` | ウサギ | `quadruped` | 長い立ち耳・丸い尻尾と両足跳躍バウンドを持つウサギ（`shiro`、`chairo`、`kuro`） |
 
 背景データ（`backgrounds/`）は次の4種類を収録しています。
 
@@ -23,11 +23,11 @@
 | `outdoor` | 東京の空と丘 | `perspective_ground` | 太陽・月・雲・丘陵・天気連動エフェクト |
 | `blank` | シンプル無地 | `perspective_ground` | キャラクターの造形を引き立てる無地スタジオ |
 | `aquarium` | 水槽 | `open_volume` | 水面の波・光の筋・海藻・泡・砂底 |
-| `room` | 和室 | `perspective_ground` | 外の空を映す窓枠・畳・座布団・観葉植物・湯呑 |
+| `room` | 和室 | `perspective_ground` | 1点透視の畳と天井・雪見障子・床の間・座布団・ちゃぶ台・行灯 |
 
 ## 見本ページ
 
-`docs/`配下をGitHub Pagesとして公開しており、[ascii-zoo.shibadogcap.com](https://ascii-zoo.shibadogcap.com)で各動物をブラウザ上から確認できます。動物やバリエーションの切り替えのほか、背景・時間帯・天気・全員集合モードや埋め込みコードの取得が可能です。
+`docs/`配下をGitHub Pagesとして公開しており、[ascii-zoo.shibadogcap.com](https://ascii-zoo.shibadogcap.com)で各動物をブラウザ上から観察できます。動物や毛色の切り替えをはじめ、背景・時間帯・天気・全員集合モードや埋め込みコードの取得にも対応しました。右上の「検査」ボタンを開くと、サイズ変更・セル高さ・一時停止やコマ送り・角度回転・スタジオ拡大・カラーSVG保存を利用できます。
 
 ## エージェント向け制作基盤
 
@@ -45,8 +45,14 @@ node tools/validate.mjs
 node tools/scaffold.mjs animal fox --locomotion=quadruped --ja=狐
 node tools/scaffold.mjs background beach --ja=砂浜
 
-# TypeScriptヘッドレスエンジンで単体プレビュー
-node tools/preview.mjs --animal=penguin --variant=emperor --background=room --cols=80 --rows=24
+# TypeScriptヘッドレスエンジンでサイズ拡大プレビュー
+node tools/preview.mjs --animal=penguin --variant=emperor --background=room --size=1.8 --cols=96 --rows=30
+
+# 全バリエーション×ポーズ・角度のカラーSVGコンタクトシートを出力
+node tools/preview.mjs --animal=rabbit --sheet=/tmp/rabbit-sheet.svg
+
+# 単一シーンをカラーSVGとして書き出し
+node tools/preview.mjs --animal=owl --background=room --theme=night --svg=/tmp/owl-night.svg
 
 # Rustエンジンで複数匹のキャストプレビュー
 ascii-engine --zoo=. --cast=shiba:aka,cat:mike,penguin:emperor --background=outdoor --size=90x28 --still

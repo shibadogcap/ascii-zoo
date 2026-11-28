@@ -41,6 +41,10 @@
       "bobFreq": 1.6,
       "undulateFreq": 4.4,
       "undulateAmp": 0.075,
+      "depthRange": [0.22, 0.82],
+      "verticalSpeed": 0.22,
+      "pitchGain": 2.1,
+      "bankGain": 0.18,
       "fins": [
         {
           "attach": "waist",

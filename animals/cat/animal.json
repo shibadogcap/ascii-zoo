@@ -81,7 +81,14 @@
         "minLift": 0.055,
         "maxLift": 0.125,
         "liftMaxSpeed": 2.0,
-        "tetherRadius": 0.3
+        "tetherRadius": 0.3,
+        "gallopThreshold": 1.42,
+        "boundCycleSec": 0.42,
+        "boundHeight": 0.26,
+        "boundPitchAmp": 0.21,
+        "boundCrouch": 0.026,
+        "boundLeadLag": 0.14,
+        "boundFlightDuty": 0.56
       },
       "legRadii": {
         "frontUpper": [0.052, 0.036],

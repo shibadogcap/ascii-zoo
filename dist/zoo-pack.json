@@ -122,7 +122,14 @@
             "minLift": 0.055,
             "maxLift": 0.125,
             "liftMaxSpeed": 2,
-            "tetherRadius": 0.3
+            "tetherRadius": 0.3,
+            "gallopThreshold": 1.42,
+            "boundCycleSec": 0.42,
+            "boundHeight": 0.26,
+            "boundPitchAmp": 0.21,
+            "boundCrouch": 0.026,
+            "boundLeadLag": 0.14,
+            "boundFlightDuty": 0.56
           },
           "legRadii": {
             "frontUpper": [
@@ -1929,7 +1936,14 @@
             "minLift": 0.055,
             "maxLift": 0.125,
             "liftMaxSpeed": 2,
-            "tetherRadius": 0.3
+            "tetherRadius": 0.3,
+            "gallopThreshold": 1.38,
+            "boundCycleSec": 0.44,
+            "boundHeight": 0.25,
+            "boundPitchAmp": 0.2,
+            "boundCrouch": 0.025,
+            "boundLeadLag": 0.14,
+            "boundFlightDuty": 0.54
           },
           "legRadii": {
             "frontUpper": [
@@ -3156,6 +3170,13 @@
           "bobFreq": 1.6,
           "undulateFreq": 4.4,
           "undulateAmp": 0.075,
+          "depthRange": [
+            0.22,
+            0.82
+          ],
+          "verticalSpeed": 0.22,
+          "pitchGain": 2.1,
+          "bankGain": 0.18,
           "fins": [
             {
               "attach": "waist",
@@ -3801,6 +3822,18 @@
           "bobFreq": 1.7,
           "wingFlapFreq": 8.5,
           "wingFlapAmp": 0.26,
+          "flightAltitudeRange": [
+            0.18,
+            0.46
+          ],
+          "verticalSpeed": 0.24,
+          "glideThreshold": 0.025,
+          "canPerch": true,
+          "foldedWingTip": [
+            -0.11,
+            -0.15,
+            0.145
+          ],
           "wing": {
             "rootOffset": [
               0,
@@ -5551,6 +5584,15 @@
             "tibia": 0.16,
             "metatarsal": 0.165
           },
+          "gait": {
+            "mode": "bound",
+            "boundCycleSec": 0.64,
+            "boundHeight": 0.64,
+            "boundPitchAmp": 0.34,
+            "boundCrouch": 0.055,
+            "boundLeadLag": 0.02,
+            "boundFlightDuty": 0.62
+          },
           "legRadii": {
             "frontUpper": [
               0.052,
@@ -6550,8 +6592,8 @@
           "stretch"
         ],
         "cruiseSpeed": [
-          0.32,
-          0.5
+          0.46,
+          0.72
         ],
         "zoomiesSpeed": 1.7,
         "minTurnRadius": 0.5,
@@ -6698,6 +6740,15 @@
             "femurFold": 0.165,
             "tibia": 0.185,
             "metatarsal": 0.195
+          },
+          "gait": {
+            "gallopThreshold": 1.38,
+            "boundCycleSec": 0.44,
+            "boundHeight": 0.24,
+            "boundPitchAmp": 0.2,
+            "boundCrouch": 0.025,
+            "boundLeadLag": 0.14,
+            "boundFlightDuty": 0.54
           },
           "legRadii": {
             "frontUpper": [
@@ -8964,7 +9015,7 @@
         "perspPow": 1.38,
         "scaleRange": [
           0.42,
-          1.2
+          1.24
         ]
       },
       "astronomy": {
@@ -9585,7 +9636,7 @@
         "perspPow": 1.35,
         "scaleRange": [
           0.46,
-          1.2
+          1.24
         ]
       },
       "astronomy": {
@@ -9988,10 +10039,10 @@
           "wallBottomY": 0.42,
           "floorPattern": "tatami",
           "window": {
-            "x0": 0.28,
-            "x1": 0.72,
-            "y0": 0.07,
-            "y1": 0.34,
+            "x0": 0.34,
+            "x1": 0.81,
+            "y0": 0.12,
+            "y1": 0.4,
             "mullions": true,
             "showSky": true
           }
@@ -10000,37 +10051,51 @@
           "type": "ascii_props",
           "items": [
             {
-              "x": 0.12,
-              "y": 0.41,
-              "anchor": "bottom",
-              "colorSlot": "accentNear",
-              "depth": 91,
-              "lines": [
-                "  \\|/  ",
-                " --*-- ",
-                " |___| "
-              ]
-            },
-            {
-              "x": 0.38,
+              "x": 0.24,
               "y": 0.72,
               "anchor": "center",
               "colorSlot": "monoAccent",
               "depth": 92,
               "lines": [
-                " .-----. ",
-                "(_______)"
+                "  .-----------.  ",
+                " /  .-------.  \\ ",
+                "(  (    o    )  )",
+                " \\__'-------'__/ ",
+                "*'             '*"
               ]
             },
             {
-              "x": 0.85,
-              "y": 0.56,
+              "x": 0.76,
+              "y": 0.7,
               "anchor": "center",
               "colorSlot": "monoMid",
-              "depth": 92,
+              "depth": 91.5,
               "lines": [
-                "  ~ ",
-                " [_]"
+                "      ~     ~      ",
+                "   .---.   (_)     ",
+                "  ( o )=   |_|     ",
+                " .----------------.",
+                "|__________________|",
+                " ||              || "
+              ]
+            },
+            {
+              "x": 0.865,
+              "y": 0.49,
+              "anchor": "bottom",
+              "themes": [
+                "sunset",
+                "night"
+              ],
+              "colorSlot": "mote",
+              "depth": 91,
+              "lines": [
+                " .---. ",
+                " | * | ",
+                " | : | ",
+                " '---' ",
+                " || || ",
+                "/_____\\"
               ]
             }
           ]

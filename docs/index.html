@@ -36,6 +36,9 @@
           <button type="button" class="pill-btn" id="btn-all-cast" aria-pressed="false">
             全員集合
           </button>
+          <button type="button" class="pill-btn" id="btn-inspect" aria-expanded="false">
+            検査
+          </button>
           <button type="button" class="pill-btn" id="btn-catalog" aria-expanded="false">
             一覧
           </button>
@@ -130,6 +133,42 @@
       </aside>
 
       <div class="dock-wrap">
+        <div
+          class="advanced-popover inspect-popover is-hidden"
+          id="inspect-popover"
+          role="region"
+          aria-label="サイズ・角度・品質検査ツール"
+        >
+          <div class="adv-grid">
+            <div class="inspect-row">
+              <label class="adv-label" for="range-size">サイズ</label>
+              <input type="range" id="range-size" min="0.5" max="2.6" step="0.05" value="1.0" />
+              <span class="inspect-val" id="val-size">1.00x</span>
+              <button type="button" class="chip" id="btn-size-reset">1.0x</button>
+              <button type="button" class="chip" id="btn-studio" aria-pressed="false">
+                スタジオ拡大
+              </button>
+            </div>
+            <div class="inspect-row">
+              <span class="adv-label">解像度</span>
+              <div class="chip-strip" id="chips-cell"></div>
+              <div class="inspect-playback">
+                <button type="button" class="chip" id="btn-pause" aria-pressed="false">
+                  一時停止
+                </button>
+                <button type="button" class="chip" id="btn-step">1コマ進める</button>
+                <button type="button" class="chip" id="btn-save-svg">カラーSVG保存</button>
+              </div>
+            </div>
+            <div class="inspect-row">
+              <label class="adv-label" for="range-angle">角度</label>
+              <input type="range" id="range-angle" min="-180" max="180" step="5" value="13" />
+              <span class="inspect-val" id="val-angle">13°</span>
+              <div class="chip-strip" id="chips-angles"></div>
+            </div>
+          </div>
+        </div>
+
         <div class="advanced-popover is-hidden" id="advanced-popover" role="region" aria-label="詳細設定">
           <div class="adv-grid">
             <div class="adv-row">

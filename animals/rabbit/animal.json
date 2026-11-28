@@ -56,6 +56,15 @@
         "tibia": 0.16,
         "metatarsal": 0.165
       },
+      "gait": {
+        "mode": "bound",
+        "boundCycleSec": 0.64,
+        "boundHeight": 0.64,
+        "boundPitchAmp": 0.34,
+        "boundCrouch": 0.055,
+        "boundLeadLag": 0.02,
+        "boundFlightDuty": 0.62
+      },
       "legRadii": {
         "frontUpper": [0.052, 0.038],
         "frontLower": [0.036, 0.028],
@@ -331,7 +340,7 @@
   "behavior": {
     "default": "hop",
     "supported": ["hop", "trot", "zoomies", "sit", "nap", "sniff", "stretch"],
-    "cruiseSpeed": [0.32, 0.5],
+    "cruiseSpeed": [0.46, 0.72],
     "zoomiesSpeed": 1.7,
     "minTurnRadius": 0.5,
     "ballReaction": "curious",

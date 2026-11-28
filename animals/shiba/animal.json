@@ -68,6 +68,15 @@
         "tibia": 0.185,
         "metatarsal": 0.195
       },
+      "gait": {
+        "gallopThreshold": 1.38,
+        "boundCycleSec": 0.44,
+        "boundHeight": 0.24,
+        "boundPitchAmp": 0.2,
+        "boundCrouch": 0.025,
+        "boundLeadLag": 0.14,
+        "boundFlightDuty": 0.54
+      },
       "legRadii": {
         "frontUpper": [0.068, 0.048],
         "frontLower": [0.046, 0.036],

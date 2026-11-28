@@ -40,17 +40,24 @@ node tools/scaffold.mjs animal <id> --locomotion=<quadruped|biped|swim|hover> --
 
 `variants`には最低1種類のバリエーションと必須の`palettes.day`を用意します。`morning`、`sunset`、`night`、`light`は省略しても`day`から自動計算されますが、夕焼けや夜間の色味を作り込む場合は個別に`[r, g, b]`配列を明記できます。
 
-## 4. 行動設定とポーズ調整
+## 4. 歩容・3D空間・ポーズ調整
 
-休息や遊びを自然に見せるため、`rig.poses`に`sit`、`nap`、`sniff`、`stretch`、`stalk`の目標関節座標を設定してください。ボール投げへの反応は`behavior.ballReaction`で指定でき、`fetch`（くわえて持ち帰る）、`bat`（叩き返す）、`curious`（近寄って眺める）、`flee`（逃げる）、`ignore`の中から選べます。昼夜で休む頻度や散歩の頻度を調整したいときは`behavior.dayWeights`に各行動の重みを持たせてください。
+エンジンのソースコードを変えなくても、`rig`配下の設定だけで歩容や立体的な動きを制御可能です。
+
+- **四足のギャロップ／バウンド歩容（`rig.quadruped.gait`）**: `mode`に`"walk"`（既定）、`"gallop"`、または`"bound"`を指定できます。`"walk"`のまま`gallopThreshold`（例：`1.38`）を設けると、通常歩行は速歩を保ち、全力疾走時だけ自動でギャロップへ切り替わります。`boundLeadLag`で左右脚の位相差（`0.0`でウサギのような揃い跳躍、`0.14`前後で犬や馬のような非対称ギャロップ）を調節でき、`boundCycleSec`、`boundHeight`、`boundPitchAmp`、`boundCrouch`、`boundFlightDuty`も調整可能です。
+- **3D遊泳（`rig.swim`）**: `depthRange`（画面上下の遊泳範囲、例：`[0.22, 0.82]`）、`verticalSpeed`、`pitchGain`、`bankGain`で水槽全体の立体的な泳ぎを調整します。
+- **3D飛行と着地（`rig.hover`）**: `flightAltitudeRange`（例：`[0.18, 0.46]`）、`verticalSpeed`、`glideThreshold`、`pitchGain`、`bankGain`を指定できます。`canPerch: false`にすると着地せず常に飛び続けます。着地時の畳んだ翼先は`foldedWingTip`（`chest`基準の相対座標）で整えます。
+
+休息や遊びを自然に見せるため、`rig.poses`には`sit`、`nap`、`sniff`、`stretch`、`stalk`の目標関節座標を設定してください。ボール投げへの反応は`behavior.ballReaction`で指定し、`fetch`、`bat`、`curious`、`flee`、`ignore`から選べます。時間帯別の行動比率は`behavior.dayWeights`に重みを持たせてください。
 
 ## 5. 検証とクロスエンジン確認
 
-編集が完了したら、スキーマ検証とTypeScript版・Rust版の両プレビューで仕上がりを確認します。
+編集が完了したら、スキーマ検証とTypeScript版・Rust版の両プレビューで仕上がりを確認します。小さな細部まで確認するときは、`--size`で拡大表示したり、`--sheet`で全毛色・多角度のカラーSVGコンタクトシートを書き出して見比べたりしてください。
 
 ```bash
 node tools/validate.mjs
-node tools/preview.mjs --animal=<id> --background=outdoor --cols=72 --rows=22
+node tools/preview.mjs --animal=<id> --background=outdoor --size=1.8 --cols=96 --rows=30
+node tools/preview.mjs --animal=<id> --sheet=/tmp/check-<id>.svg
 /data/ascii-engine/crates/ascii-engine-tui/target/release/ascii-engine --zoo=. --animal=<id> --background=outdoor --size=72x22 --still --plain
 ```
 

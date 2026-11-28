@@ -60,16 +60,43 @@
   var ALLOWED_WEATHER_IDS = WEATHERS.map(function (w) { return w.id; });
   var ALLOWED_STYLE_IDS = STYLES.map(function (s) { return s.id; });
   var ALLOWED_BEHAVIOR_IDS = BEHAVIORS.map(function (b) { return b.id; });
+  var CELL_PRESETS = [
+    { id: "auto", label: "自動" },
+    { id: "6", label: "6px" },
+    { id: "8", label: "8px" },
+    { id: "10", label: "10px" },
+    { id: "13", label: "13px" }
+  ];
+  var ALLOWED_CELL_IDS = CELL_PRESETS.map(function (c) { return c.id; });
+  var ANGLE_PRESETS = [
+    { deg: 13, label: "右横" },
+    { deg: 52, label: "斜め前" },
+    { deg: 90, label: "正面" },
+    { deg: 167, label: "左横" },
+    { deg: -90, label: "後ろ" }
+  ];
+
+  function clampScale(v) {
+    var n = Number(v);
+    if (!Number.isFinite(n)) return 1.0;
+    return Math.max(0.5, Math.min(2.6, Math.round(n * 20) / 20));
+  }
+
+  function clampAngle(v) {
+    var n = Number(v);
+    if (!Number.isFinite(n)) return 13;
+    return Math.max(-180, Math.min(180, Math.round(n / 5) * 5));
+  }
 
   var PRESETS = [
     {
-      label: "昼の東京散歩",
-      animal: "shiba",
-      variant: "aka",
-      background: "outdoor",
+      label: "春の和室とウサギ",
+      animal: "rabbit",
+      variant: "shiro",
+      background: "room",
       theme: "day",
       weather: "clear",
-      behavior: "trot",
+      behavior: "hop",
       allCast: false
     },
     {
@@ -93,13 +120,23 @@
       allCast: false
     },
     {
+      label: "夕暮れのフクロウ飛行",
+      animal: "owl",
+      variant: "mori",
+      background: "outdoor",
+      theme: "sunset",
+      weather: "clear",
+      behavior: "trot",
+      allCast: false
+    },
+    {
       label: "全員集合パレード",
       animal: speciesIds[0] || "shiba",
       variant: null,
       background: "outdoor",
       theme: "sunset",
       weather: "clear",
-      behavior: "trot",
+      behavior: "auto",
       allCast: true
     }
   ];
@@ -135,6 +172,14 @@
     allCast: params.get("all") === "1" || Boolean(params.get("cast")),
     still: params.get("still") === "1" || params.get("still") === "true",
     hudHidden: params.get("ui") === "0",
+    scale: params.get("size") !== null ? clampScale(params.get("size")) : 1.0,
+    cell: pickAllowed("cell", ALLOWED_CELL_IDS) || "auto",
+    inspectOpen: params.get("inspect") === "1",
+    paused: params.get("still") === "1" || params.get("still") === "true",
+    studio: false,
+    prevBg: null,
+    prevScale: 1.0,
+    angleDeg: params.get("angle") !== null ? clampAngle(params.get("angle")) : 13,
     drawerTab: null,
     advancedOpen: false
   };
@@ -150,7 +195,20 @@
   var chipsStyleEl = document.getElementById("chips-style");
   var chipsBehaviorEl = document.getElementById("chips-behavior");
   var advPopoverEl = document.getElementById("advanced-popover");
+  var inspectPopoverEl = document.getElementById("inspect-popover");
   var btnAllCastEl = document.getElementById("btn-all-cast");
+  var btnInspectEl = document.getElementById("btn-inspect");
+  var rangeSizeEl = document.getElementById("range-size");
+  var valSizeEl = document.getElementById("val-size");
+  var btnSizeResetEl = document.getElementById("btn-size-reset");
+  var btnStudioEl = document.getElementById("btn-studio");
+  var chipsCellEl = document.getElementById("chips-cell");
+  var btnPauseEl = document.getElementById("btn-pause");
+  var btnStepEl = document.getElementById("btn-step");
+  var btnSaveSvgEl = document.getElementById("btn-save-svg");
+  var rangeAngleEl = document.getElementById("range-angle");
+  var valAngleEl = document.getElementById("val-angle");
+  var chipsAnglesEl = document.getElementById("chips-angles");
   var btnCatalogEl = document.getElementById("btn-catalog");
   var btnEmbedEl = document.getElementById("btn-embed");
   var btnHideHudEl = document.getElementById("btn-hide-hud");
@@ -197,25 +255,33 @@
     return (spec && spec.label && (spec.label.ja || spec.label.en)) || id;
   }
 
+  function computedActorScale() {
+    var narrow = window.innerWidth < 720;
+    return (narrow ? 1.48 : 1.18) * state.scale;
+  }
+
+  function computedCellHeight() {
+    return state.cell === "auto" ? "auto" : Number(state.cell);
+  }
+
   function buildCastArray() {
     var narrow = window.innerWidth < 720;
-    var widthScale = Math.min(1, 1600 / Math.max(1600, window.innerWidth));
-    var baseSize = narrow ? 1.35 : 0.95 * widthScale;
+    var baseSize = computedActorScale();
     var beh = state.behavior === "auto" ? undefined : state.behavior;
 
     if (state.allCast) {
       var list = speciesIds.slice(0, 7);
       var n = list.length;
+      var lanes = [0.22, 0.36, 0.5, 0.64, 0.78, 0.42, 0.84];
       return list.map(function (spId, idx) {
         var sp = speciesById[spId];
         var vr = spId === state.animal ? state.variant : sp.defaultVariant;
-        var rowBand = Math.floor(idx / 4);
         return {
           species: spId,
           variant: vr,
-          size: Math.max(0.7, baseSize * (n > 4 ? 0.8 : 0.92)),
+          size: Math.max(0.65, baseSize * (n > 4 ? 0.86 : 0.94)),
           x: (idx + 0.5) / n,
-          lane: 0.42 + ((idx % 2) * 0.24) + rowBand * 0.14,
+          lane: lanes[idx % lanes.length],
           facing: idx % 2 === 0 ? 1 : -1,
           behavior: beh
         };
@@ -227,7 +293,7 @@
         species: state.animal,
         variant: state.variant,
         size: baseSize,
-        x: 0.56,
+        x: 0.54,
         lane: narrow ? 0.62 : 0.58,
         facing: 1,
         behavior: beh
@@ -249,6 +315,9 @@
     if (state.weather !== "clear") next.set("weather", state.weather);
     if (state.style !== "full") next.set("style", state.style);
     if (state.behavior !== "auto") next.set("behavior", state.behavior);
+    if (Math.abs(state.scale - 1.0) > 0.01) next.set("size", state.scale.toFixed(2));
+    if (state.cell !== "auto") next.set("cell", state.cell);
+    if (state.inspectOpen) next.set("inspect", "1");
     if (state.hudHidden) next.set("ui", "0");
     var qs = next.toString();
     var target = qs ? window.location.pathname + "?" + qs : window.location.pathname;
@@ -305,7 +374,7 @@
       weather: state.weather,
       bgStyle: "scenic",
       characterStyle: state.style,
-      cellHeight: "auto",
+      cellHeight: computedCellHeight(),
       pointer: true,
       maxFps: window.innerWidth < 720 ? 30 : 60,
       contain: true,
@@ -313,6 +382,12 @@
       still: state.still,
       cast: buildCastArray()
     });
+    if (state.paused && typeof scene.pause === "function") {
+      scene.pause();
+    }
+    if (state.angleDeg !== 13 && typeof scene.setHeadingAll === "function") {
+      scene.setHeadingAll((state.angleDeg * Math.PI) / 180);
+    }
     syncPalette();
   }
 
@@ -419,6 +494,52 @@
     btnAllCastEl.setAttribute("aria-pressed", state.allCast ? "true" : "false");
     btnAdvancedEl.setAttribute("aria-expanded", state.advancedOpen ? "true" : "false");
     advPopoverEl.classList.toggle("is-hidden", !state.advancedOpen);
+
+    if (btnInspectEl) btnInspectEl.setAttribute("aria-expanded", state.inspectOpen ? "true" : "false");
+    if (inspectPopoverEl) inspectPopoverEl.classList.toggle("is-hidden", !state.inspectOpen);
+    if (rangeSizeEl) rangeSizeEl.value = state.scale.toFixed(2);
+    if (valSizeEl) valSizeEl.textContent = state.scale.toFixed(2) + "x";
+    if (btnStudioEl) {
+      btnStudioEl.setAttribute("aria-pressed", state.studio ? "true" : "false");
+      btnStudioEl.classList.toggle("is-active", state.studio);
+    }
+    if (btnPauseEl) {
+      btnPauseEl.setAttribute("aria-pressed", state.paused ? "true" : "false");
+      btnPauseEl.classList.toggle("is-active", state.paused);
+      btnPauseEl.textContent = state.paused ? "再開" : "一時停止";
+    }
+    if (rangeAngleEl) rangeAngleEl.value = String(state.angleDeg);
+    if (valAngleEl) valAngleEl.textContent = state.angleDeg + "°";
+
+    if (chipsCellEl) {
+      chipsCellEl.replaceChildren();
+      CELL_PRESETS.forEach(function (cp) {
+        chipsCellEl.appendChild(
+          makeChip(cp.label, state.cell === cp.id, function () {
+            state.cell = cp.id;
+            if (scene && typeof scene.setCellHeight === "function") {
+              scene.setCellHeight(computedCellHeight());
+            }
+            refreshAll(false);
+          })
+        );
+      });
+    }
+
+    if (chipsAnglesEl) {
+      chipsAnglesEl.replaceChildren();
+      ANGLE_PRESETS.forEach(function (ap) {
+        chipsAnglesEl.appendChild(
+          makeChip(ap.label, Math.abs(state.angleDeg - ap.deg) <= 3, function () {
+            state.angleDeg = ap.deg;
+            if (scene && typeof scene.setHeadingAll === "function") {
+              scene.setHeadingAll((ap.deg * Math.PI) / 180);
+            }
+            refreshAll(false);
+          })
+        );
+      });
+    }
   }
 
   function renderCatalog() {
@@ -516,6 +637,7 @@
       "--weather=" + state.weather
     ];
     if (state.behavior !== "auto") cliArgs.push("--behavior=" + state.behavior);
+    if (Math.abs(state.scale - 1.0) > 0.01) cliArgs.push("--size=" + computedActorScale().toFixed(2));
     codeCliEl.textContent = cliArgs.join(" ");
   }
 
@@ -593,6 +715,107 @@
     refreshAll(false);
   });
 
+  if (btnInspectEl) {
+    btnInspectEl.addEventListener("click", function () {
+      state.inspectOpen = !state.inspectOpen;
+      refreshAll(false);
+    });
+  }
+
+  if (rangeSizeEl) {
+    rangeSizeEl.addEventListener("input", function () {
+      state.scale = clampScale(rangeSizeEl.value);
+      if (valSizeEl) valSizeEl.textContent = state.scale.toFixed(2) + "x";
+      if (scene && typeof scene.setActorScaleAll === "function") {
+        var factor = state.allCast ? (speciesIds.length > 4 ? 0.86 : 0.94) : 1.0;
+        scene.setActorScaleAll(Math.max(0.5, computedActorScale() * factor));
+      }
+      renderSnippets();
+    });
+    rangeSizeEl.addEventListener("change", function () {
+      syncUrl();
+    });
+  }
+
+  if (btnSizeResetEl) {
+    btnSizeResetEl.addEventListener("click", function () {
+      state.scale = 1.0;
+      if (scene && typeof scene.setActorScaleAll === "function") {
+        var factor = state.allCast ? (speciesIds.length > 4 ? 0.86 : 0.94) : 1.0;
+        scene.setActorScaleAll(computedActorScale() * factor);
+      }
+      refreshAll(false);
+    });
+  }
+
+  if (btnStudioEl) {
+    btnStudioEl.addEventListener("click", function () {
+      if (!state.studio) {
+        state.prevBg = state.background;
+        state.prevScale = state.scale;
+        state.studio = true;
+        if (bgIds.indexOf("blank") !== -1) state.background = "blank";
+        state.scale = 1.8;
+      } else {
+        state.studio = false;
+        state.background = state.prevBg || (bgIds.indexOf("outdoor") !== -1 ? "outdoor" : bgIds[0]);
+        state.scale = state.prevScale || 1.0;
+      }
+      refreshAll(true);
+    });
+  }
+
+  if (btnPauseEl) {
+    btnPauseEl.addEventListener("click", function () {
+      state.paused = !state.paused;
+      if (scene) {
+        if (state.paused && typeof scene.pause === "function") scene.pause();
+        else if (!state.paused && typeof scene.resume === "function") scene.resume();
+      }
+      refreshAll(false);
+    });
+  }
+
+  if (btnStepEl) {
+    btnStepEl.addEventListener("click", function () {
+      if (!state.paused) {
+        state.paused = true;
+        if (scene && typeof scene.pause === "function") scene.pause();
+      }
+      if (scene && typeof scene.stepOnce === "function") scene.stepOnce(1 / 15);
+      refreshAll(false);
+    });
+  }
+
+  if (rangeAngleEl) {
+    rangeAngleEl.addEventListener("input", function () {
+      state.angleDeg = clampAngle(rangeAngleEl.value);
+      if (valAngleEl) valAngleEl.textContent = state.angleDeg + "°";
+      if (scene && typeof scene.setHeadingAll === "function") {
+        scene.setHeadingAll((state.angleDeg * Math.PI) / 180);
+      }
+    });
+  }
+
+  if (btnSaveSvgEl) {
+    btnSaveSvgEl.addEventListener("click", function () {
+      if (!scene || typeof scene.toSvg !== "function") return;
+      var title = animalLabelJa(state.animal) + " (" + variantLabelJa(state.animal, state.variant) + ")";
+      var svgText = scene.toSvg({ fontSize: 13, title: title });
+      var blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "ascii-zoo-" + state.animal + "-" + state.variant + ".svg";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 1000);
+    });
+  }
+
   btnHideHudEl.addEventListener("click", function () {
     state.hudHidden = true;
     refreshAll(false);
@@ -638,6 +861,16 @@
       var curW = ALLOWED_WEATHER_IDS.indexOf(state.weather);
       state.weather = ALLOWED_WEATHER_IDS[(curW + 1) % ALLOWED_WEATHER_IDS.length];
       refreshAll(true);
+    } else if (k === "p" || k === "P") {
+      state.paused = !state.paused;
+      if (scene) {
+        if (state.paused && typeof scene.pause === "function") scene.pause();
+        else if (!state.paused && typeof scene.resume === "function") scene.resume();
+      }
+      refreshAll(false);
+    } else if (k === "i" || k === "I") {
+      state.inspectOpen = !state.inspectOpen;
+      refreshAll(false);
     } else if (k === "h" || k === "H") {
       state.hudHidden = !state.hudHidden;
       refreshAll(false);

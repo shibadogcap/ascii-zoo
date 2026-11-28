@@ -45,6 +45,11 @@
       "bobFreq": 1.7,
       "wingFlapFreq": 8.5,
       "wingFlapAmp": 0.26,
+      "flightAltitudeRange": [0.18, 0.46],
+      "verticalSpeed": 0.24,
+      "glideThreshold": 0.025,
+      "canPerch": true,
+      "foldedWingTip": [-0.11, -0.15, 0.145],
       "wing": {
         "rootOffset": [0.0, 0.06, 0.12],
         "tipOffset": [-0.18, 0.17, 0.35],

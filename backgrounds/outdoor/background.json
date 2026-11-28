@@ -8,7 +8,7 @@
     "horizonY": 0.45,
     "floorBottomY": 0.89,
     "perspPow": 1.38,
-    "scaleRange": [0.42, 1.2]
+    "scaleRange": [0.42, 1.24]
   },
   "astronomy": {
     "enabled": true,
