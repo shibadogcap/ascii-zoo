@@ -4,7 +4,7 @@
 
 ## 収録データ
 
-現在収録している動物データ（`animals/`）は次の4種類です。
+現在収録している動物データ（`animals/`）は次の7種類です。
 
 | ID | 名称 | 移動方式 | 主な特徴とバリエーション |
 | --- | --- | --- | --- |
@@ -12,6 +12,9 @@
 | `cat` | 猫 | `quadruped` | S字尾と猫パンチ反応を持つ猫（`cha`、`kuro`、`shiro`、`mike`） |
 | `penguin` | ペンギン | `biped` | フリッパー翼とよちよち歩きを持つペンギン（`emperor`、`adelie`、`chick`） |
 | `goldfish` | 金魚 | `swim` | 背骨のうねりと扇状の尾びれを持つ金魚（`wakin`、`demekin`、`calico`） |
+| `fox` | 狐 | `quadruped` | 細身の体・尖った鼻先・白い尾先のふさふさ尾を持つ狐（`aka`、`yuki`、`gin`） |
+| `owl` | フクロウ | `hover` | 丸い頭・大きな目・羽ばたく翼と止まり脚を持つフクロウ（`mori`、`shiro`、`mimizuku`） |
+| `rabbit` | ウサギ | `quadruped` | 長い立ち耳・丸い尻尾と跳躍行動を持つウサギ（`shiro`、`chairo`、`kuro`） |
 
 背景データ（`backgrounds/`）は次の4種類を収録しています。
 
@@ -21,6 +24,10 @@
 | `blank` | シンプル無地 | `perspective_ground` | キャラクターの造形を引き立てる無地スタジオ |
 | `aquarium` | 水槽 | `open_volume` | 水面の波・光の筋・海藻・泡・砂底 |
 | `room` | 和室 | `perspective_ground` | 外の空を映す窓枠・畳・座布団・観葉植物・湯呑 |
+
+## 見本ページ
+
+`docs/`配下をGitHub Pagesとして公開しており、[ascii-zoo.shibadogcap.com](https://ascii-zoo.shibadogcap.com)で各動物をブラウザ上から確認できます。動物やバリエーションの切り替えのほか、背景・時間帯・天気・全員集合モードや埋め込みコードの取得が可能です。
 
 ## エージェント向け制作基盤
 

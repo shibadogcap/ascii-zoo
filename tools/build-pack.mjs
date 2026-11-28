@@ -89,6 +89,14 @@ async function main() {
     `})(typeof globalThis !== "undefined" ? globalThis : window);\n`;
   fs.writeFileSync(path.join(DIST_DIR, "ascii-zoo.iife.js"), iifeSource, "utf8");
 
+  const docsAssetsDir = path.join(ROOT_DIR, "docs", "assets");
+  if (fs.existsSync(docsAssetsDir)) {
+    fs.copyFileSync(
+      path.join(DIST_DIR, "ascii-zoo.iife.js"),
+      path.join(docsAssetsDir, "ascii-zoo.iife.js"),
+    );
+  }
+
   console.log(
     `Built dist/{zoo-pack.json,index.js,index.d.ts,ascii-zoo.iife.js} (${animals.length} animals, ${backgrounds.length} backgrounds).`,
   );

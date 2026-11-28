@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "id": "owl",
+  "label": { "en": "Owl", "ja": "フクロウ" },
+  "description": "Round-headed perched owl with a broad facial disc, huge amber eyes, hooked beak, upright ear tufts, broad flapping wings, and short taloned perch legs.",
+  "locomotion": "hover",
+  "defaultSize": 1.12,
+  "defaultVariant": "mori",
+  "bounds": {
+    "boundRadius": 0.95,
+    "midY": 0.47,
+    "napMidYDrop": 0.14,
+    "hitRadius": 0.46,
+    "overlapRadius": 0.6,
+    "shadow": {
+      "enabled": true,
+      "rxMin": 0.2,
+      "rxSpan": 0.12,
+      "ryMin": 0.07,
+      "rySpan": 0.05
+    }
+  },
+  "rig": {
+    "pawY": 0.028,
+    "spine": {
+      "hip": [-0.1, 0.255],
+      "chest": [0.005, 0.405],
+      "head": [0.05, 0.545],
+      "waistArch": 0.012,
+      "neckT": 0.55,
+      "tailBaseOffset": [-0.115, 0.015],
+      "bendHipZ": -0.08,
+      "bendWaistZ": -0.03,
+      "bendChestZ": 0.07,
+      "bendHeadZ": 0.19,
+      "headYawScale": 1.25,
+      "baseHeadPitch": 0.03,
+      "breathFreq": 2.2,
+      "napBreathFreq": 1.4,
+      "breathAmp": 0.005
+    },
+    "hover": {
+      "baseAltitude": 0.2,
+      "bobAmp": 0.045,
+      "bobFreq": 1.7,
+      "wingFlapFreq": 8.5,
+      "wingFlapAmp": 0.26,
+      "wing": {
+        "rootOffset": [0.0, 0.06, 0.12],
+        "tipOffset": [-0.18, 0.17, 0.35],
+        "ra": 0.06,
+        "rb": 0.018
+      },
+      "perchLegs": {
+        "stanceZ": 0.052,
+        "hipOffset": [-0.02, -0.055],
+        "legRadii": [0.026, 0.017],
+        "foot": [0.052, 0.017, 0.042]
+      }
+    },
+    "poses": {
+      "sit": { "hip": [-0.07, 0.16], "chest": [0.02, 0.34], "head": [0.06, 0.49], "headPitch": 0.02 },
+      "nap": { "hip": [-0.1, 0.12], "chest": [0.0, 0.2], "head": [0.1, 0.3], "headPitch": -0.2 },
+      "sniff": { "chest": [0.03, 0.36], "head": [0.13, 0.4], "headPitch": -0.5, "bobFreq": 6.2, "bobAmp": 0.012 },
+      "stretch": { "hip": [-0.08, 0.3], "chest": [0.01, 0.44], "head": [0.06, 0.58], "headPitch": 0.3 },
+      "stalk": { "hip": [-0.12, 0.2], "chest": [0.04, 0.3], "head": [0.11, 0.38], "headPitch": 0.05 }
+    }
+  },
+  "geometry": {
+    "headBoundR2": 0.36,
+    "headBlendK": 0.05,
+    "parts": [
+      {
+        "id": "torso",
+        "space": "body",
+        "shape": "round_cone",
+        "op": "smin",
+        "k": 0.085,
+        "a": { "joint": "hip" },
+        "b": { "joint": "chest" },
+        "ra": 0.142,
+        "rb": 0.176
+      },
+      {
+        "id": "breast",
+        "space": "body",
+        "shape": "ellipsoid",
+        "op": "smin",
+        "k": 0.08,
+        "center": { "joint": "chest", "offset": [0.015, -0.045, 0.0] },
+        "radii": [0.146, 0.158, 0.15]
+      },
+      {
+        "id": "rump",
+        "space": "body",
+        "shape": "ellipsoid",
+        "op": "smin",
+        "k": 0.08,
+        "center": { "joint": "hip", "offset": [-0.015, 0.005, 0.0] },
+        "radii": [0.14, 0.125, 0.135]
+      },
+      {
+        "id": "shoulder",
+        "space": "body",
+        "shape": "ellipsoid",
+        "op": "smin",
+        "k": 0.045,
+        "mirrorZ": true,
+        "center": { "joint": "chest", "offset": [-0.01, 0.03, 0.145] },
+        "radii": [0.105, 0.115, 0.05]
+      },
+      {
+        "id": "skull",
+        "space": "head",
+        "shape": "ellipsoid",
+        "op": "union",
+        "center": [0.0, 0.02, 0.0],
+        "radii": [0.182, 0.166, 0.176]
+      },
+      {
+        "id": "face_disc",
+        "space": "head",
+        "shape": "ellipsoid",
+        "op": "smin",
+        "k": 0.04,
+        "mirrorZ": true,
+        "center": [0.09, 0.005, 0.06],
+        "radii": [0.085, 0.115, 0.075]
+      },
+      {
+        "id": "beak",
+        "space": "head",
+        "shape": "round_cone",
+        "op": "smin",
+        "k": 0.016,
+        "a": [0.13, -0.025, 0.0],
+        "b": [0.205, -0.09, 0.0],
+        "ra": 0.03,
+        "rb": 0.006
+      },
+      {
+        "id": "ear_tuft",
+        "space": "ear",
+        "shape": "round_cone",
+        "op": "smin",
+        "k": 0.02,
+        "mirrorZ": true,
+        "pivot": [0.0, 0.125, 0.09],
+        "a": [0.0, 0.0, 0.0],
+        "b": [-0.025, 0.16, 0.06],
+        "ra": 0.045,
+        "rb": 0.007
+      }
+    ],
+    "tail": {
+      "kind": "plume",
+      "segments": 6,
+      "radiusStart": 0.05,
+      "radiusEnd": 0.028,
+      "blendK": 0.05,
+      "length": 0.14,
+      "archHeight": -0.02,
+      "swayAmp": 0.03
+    }
+  },
+  "materials": {
+    "slots": [
+      { "name": "primary", "isPrimary": true },
+      { "name": "disc", "tonalDark": 0.18, "tonalLight": -0.16 },
+      { "name": "belly", "tonalDark": 0.2, "tonalLight": -0.18 },
+      { "name": "beak", "tonalDark": 0.2, "tonalLight": -0.06 },
+      { "name": "brow", "tonalDark": 0.16, "tonalLight": -0.05 },
+      { "name": "talon", "tonalDark": 0.18, "tonalLight": -0.06 },
+      { "name": "eye", "tonalDark": 0.2, "tonalLight": 0.0 },
+      { "name": "ink", "isInk": true }
+    ],
+    "face": {
+      "nose": { "material": "beak", "center": [0.18, -0.055, 0.0], "radii": [0.05, 0.055, 0.048] },
+      "eyes": {
+        "material": "eye",
+        "center": [0.128, 0.04, 0.095],
+        "radii": [0.05, 0.05, 0.055],
+        "iris": { "material": "ink", "center": [0.15, 0.04, 0.1], "radii": [0.027, 0.03, 0.042] },
+        "happyArch": { "x": 0.13, "y": 0.045, "curve": 9.2, "halfW": 0.048, "thick": 0.014, "minZ": 0.06 },
+        "closedLine": { "x": 0.13, "y": 0.037, "halfW": 0.046, "thick": 0.012, "minZ": 0.06 }
+      },
+      "brow": { "material": "brow", "center": [0.12, 0.1, 0.075], "radius": 0.05, "yScale": 0.5 }
+    },
+    "markings": [
+      { "kind": "ellipsoid_region", "space": "head", "mirrorZ": true, "material": "disc", "center": [0.115, 0.005, 0.075], "radii": [0.1, 0.135, 0.1] },
+      { "kind": "chest_front", "material": "belly", "chestXOffset": -0.03, "headYMargin": 0.05, "minY": 0.12 },
+      { "kind": "ellipsoid_region", "joint": "chest", "material": "belly", "center": [0.05, -0.02, 0.0], "radii": [0.135, 0.175, 0.145] },
+      { "kind": "paws", "material": "talon", "maxY": 0.085, "maxNap": 0.6 }
+    ]
+  },
+  "variants": {
+    "mori": {
+      "label": { "en": "Forest Brown", "ja": "森の茶" },
+      "palettes": {
+        "day": {
+          "primary": [124, 92, 62], "highlight": [162, 126, 88], "shadow": [74, 52, 36],
+          "disc": [214, 186, 148], "belly": [206, 182, 148], "beak": [58, 48, 44],
+          "brow": [74, 54, 38], "talon": [88, 72, 58], "eye": [232, 168, 56], "ink": [26, 20, 18]
+        },
+        "sunset": {
+          "primary": [166, 112, 72], "highlight": [206, 158, 112], "shadow": [96, 58, 46],
+          "disc": [242, 206, 166], "belly": [228, 196, 160], "beak": [66, 44, 44],
+          "brow": [96, 60, 44], "talon": [104, 74, 62], "eye": [248, 188, 72], "ink": [38, 22, 24]
+        },
+        "night": {
+          "primary": [150, 116, 84], "highlight": [190, 158, 118], "shadow": [92, 68, 48],
+          "disc": [224, 200, 168], "belly": [214, 192, 164], "beak": [58, 50, 50],
+          "brow": [82, 62, 46], "talon": [92, 78, 66], "eye": [244, 196, 88], "ink": [22, 20, 26]
+        }
+      }
+    },
+    "shiro": {
+      "label": { "en": "Snow White", "ja": "白" },
+      "palettes": {
+        "day": {
+          "primary": [222, 226, 230], "highlight": [246, 248, 250], "shadow": [158, 168, 180],
+          "disc": [250, 250, 248], "belly": [242, 244, 246], "beak": [52, 50, 56],
+          "brow": [156, 162, 170], "talon": [96, 94, 100], "eye": [240, 196, 64], "ink": [34, 36, 44]
+        },
+        "sunset": {
+          "primary": [246, 226, 214], "highlight": [255, 244, 236], "shadow": [186, 170, 178],
+          "disc": [255, 248, 242], "belly": [252, 242, 236], "beak": [62, 44, 50],
+          "brow": [178, 150, 148], "talon": [112, 92, 96], "eye": [252, 210, 92], "ink": [44, 30, 36]
+        },
+        "night": {
+          "primary": [226, 232, 240], "highlight": [250, 252, 255], "shadow": [150, 164, 186],
+          "disc": [248, 252, 255], "belly": [240, 246, 252], "beak": [48, 52, 64],
+          "brow": [140, 148, 162], "talon": [100, 106, 120], "eye": [246, 214, 104], "ink": [28, 30, 42]
+        }
+      }
+    },
+    "mimizuku": {
+      "label": { "en": "Eagle Owl", "ja": "みみずく" },
+      "palettes": {
+        "day": {
+          "primary": [142, 124, 104], "highlight": [180, 162, 138], "shadow": [92, 78, 64],
+          "disc": [218, 200, 174], "belly": [198, 180, 156], "beak": [54, 48, 44],
+          "brow": [92, 76, 60], "talon": [96, 82, 70], "eye": [238, 140, 42], "ink": [30, 26, 22]
+        },
+        "sunset": {
+          "primary": [188, 142, 108], "highlight": [220, 180, 142], "shadow": [112, 80, 62],
+          "disc": [242, 214, 182], "belly": [224, 198, 170], "beak": [62, 42, 42],
+          "brow": [110, 78, 58], "talon": [110, 84, 68], "eye": [250, 164, 56], "ink": [40, 26, 26]
+        },
+        "night": {
+          "primary": [162, 146, 128], "highlight": [198, 182, 160], "shadow": [100, 88, 76],
+          "disc": [226, 212, 192], "belly": [206, 192, 172], "beak": [54, 50, 48],
+          "brow": [96, 84, 70], "talon": [98, 88, 78], "eye": [246, 168, 64], "ink": [24, 22, 24]
+        }
+      }
+    }
+  },
+  "behavior": {
+    "default": "trot",
+    "supported": ["trot", "hop", "sit", "nap", "sniff", "stretch"],
+    "cruiseSpeed": [0.34, 0.56],
+    "zoomiesSpeed": 1.2,
+    "minTurnRadius": 0.6,
+    "ballReaction": "curious",
+    "petGlyphs": ["*", "o", "+"],
+    "voiceGlyph": "hoo",
+    "sleepGlyph": "z",
+    "dayWeights": {
+      "morning": { "trot": 40, "sit": 26, "hop": 18, "stretch": 16 },
+      "day": { "sit": 34, "trot": 30, "hop": 16, "sniff": 12, "stretch": 8 },
+      "sunset": { "trot": 40, "hop": 22, "sit": 20, "sniff": 10, "stretch": 8 },
+      "night": { "trot": 34, "hop": 26, "sit": 22, "sniff": 12, "nap": 6 }
+    }
+  }
+}
