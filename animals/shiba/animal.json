@@ -71,8 +71,8 @@
       "gait": {
         "gallopThreshold": 1.55,
         "boundCycleSec": 0.52,
-        "boundHeight": 0.14,
-        "boundPitchAmp": 0.16,
+        "boundHeight": 0.16,
+        "boundPitchAmp": 0.17,
         "boundCrouch": 0.025,
         "boundLeadLag": 0.12,
         "boundFlightDuty": 0.54,
@@ -400,7 +400,7 @@
     "dayWeights": {
       "morning": { "trot": 50, "zoomies": 15, "sniff": 20, "sit": 10, "stretch": 5 },
       "day": { "trot": 48, "zoomies": 14, "sit": 18, "sniff": 14, "stretch": 6 },
-      "sunset": { "trot": 35, "sit": 35, "sniff": 15, "nap": 10, "stretch": 5 },
+      "sunset": { "trot": 35, "zoomies": 8, "sit": 27, "sniff": 15, "nap": 10, "stretch": 5 },
       "night": { "nap": 72, "sit": 16, "trot": 12 }
     }
   }

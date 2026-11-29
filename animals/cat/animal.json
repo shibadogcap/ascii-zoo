@@ -82,10 +82,10 @@
         "maxLift": 0.125,
         "liftMaxSpeed": 2.0,
         "tetherRadius": 0.3,
-        "gallopThreshold": 1.6,
+        "gallopThreshold": 1.55,
         "boundCycleSec": 0.48,
-        "boundHeight": 0.14,
-        "boundPitchAmp": 0.16,
+        "boundHeight": 0.16,
+        "boundPitchAmp": 0.18,
         "boundCrouch": 0.026,
         "boundLeadLag": 0.11,
         "boundFlightDuty": 0.56,
@@ -278,7 +278,7 @@
       { "kind": "stripe_sin", "variants": ["cha"], "space": "body", "material": "patch", "freqX": 30.0, "freqZ": 6.0, "absZ": true, "minY": 0.18, "threshold": 0.42 },
       { "kind": "stripe_sin", "variants": ["cha"], "space": "body", "material": "patch", "freqY": 36.0, "minY": 0.48, "threshold": 0.35 },
       { "kind": "sphere_patch", "variants": ["mike"], "material": "patchAlt", "joint": "waist", "offset": [-0.02, 0.04, 0.04], "radius": 0.145 },
-      { "kind": "sphere_patch", "variants": ["mike"], "material": "patchAlt", "joint": "tailBase", "offset": [-0.12, 0.18, 0.0], "radius": 0.13, "ignoreZ": true },
+      { "kind": "tail_segment", "variants": ["mike"], "material": "patchAlt", "minT": 0.22, "maxT": 0.95 },
       { "kind": "sphere_patch", "variants": ["mike"], "material": "patch", "joint": "hip", "offset": [0.06, 0.04, 0.05], "radius": 0.16 },
       { "kind": "sphere_patch", "variants": ["mike"], "material": "patch", "joint": "chest", "offset": [0.0, 0.03, -0.05], "radius": 0.135 }
     ]
@@ -417,9 +417,9 @@
     "voiceGlyph": "*",
     "sleepGlyph": "z",
     "dayWeights": {
-      "morning": { "trot": 40, "sit": 30, "sniff": 18, "stretch": 12 },
-      "day": { "trot": 36, "sit": 28, "nap": 22, "stretch": 14 },
-      "sunset": { "trot": 34, "sit": 32, "nap": 24, "stretch": 10 },
+      "morning": { "trot": 36, "zoomies": 8, "sit": 28, "sniff": 16, "stretch": 12 },
+      "day": { "trot": 34, "zoomies": 6, "sit": 26, "nap": 20, "stretch": 14 },
+      "sunset": { "trot": 32, "zoomies": 8, "sit": 28, "nap": 22, "stretch": 10 },
       "night": { "nap": 65, "trot": 22, "sit": 13 }
     }
   }

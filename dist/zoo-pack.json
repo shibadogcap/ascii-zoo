@@ -123,10 +123,10 @@
             "maxLift": 0.125,
             "liftMaxSpeed": 2,
             "tetherRadius": 0.3,
-            "gallopThreshold": 1.6,
+            "gallopThreshold": 1.55,
             "boundCycleSec": 0.48,
-            "boundHeight": 0.14,
-            "boundPitchAmp": 0.16,
+            "boundHeight": 0.16,
+            "boundPitchAmp": 0.18,
             "boundCrouch": 0.026,
             "boundLeadLag": 0.11,
             "boundFlightDuty": 0.56,
@@ -696,19 +696,13 @@
             "radius": 0.145
           },
           {
-            "kind": "sphere_patch",
+            "kind": "tail_segment",
             "variants": [
               "mike"
             ],
             "material": "patchAlt",
-            "joint": "tailBase",
-            "offset": [
-              -0.12,
-              0.18,
-              0
-            ],
-            "radius": 0.13,
-            "ignoreZ": true
+            "minT": 0.22,
+            "maxT": 0.95
           },
           {
             "kind": "sphere_patch",
@@ -1797,21 +1791,24 @@
         "sleepGlyph": "z",
         "dayWeights": {
           "morning": {
-            "trot": 40,
-            "sit": 30,
-            "sniff": 18,
+            "trot": 36,
+            "zoomies": 8,
+            "sit": 28,
+            "sniff": 16,
             "stretch": 12
           },
           "day": {
-            "trot": 36,
-            "sit": 28,
-            "nap": 22,
+            "trot": 34,
+            "zoomies": 6,
+            "sit": 26,
+            "nap": 20,
             "stretch": 14
           },
           "sunset": {
-            "trot": 34,
-            "sit": 32,
-            "nap": 24,
+            "trot": 32,
+            "zoomies": 8,
+            "sit": 28,
+            "nap": 22,
             "stretch": 10
           },
           "night": {
@@ -1944,15 +1941,15 @@
             "maxLift": 0.125,
             "liftMaxSpeed": 2,
             "tetherRadius": 0.3,
-            "gallopThreshold": 1.65,
+            "gallopThreshold": 1.38,
             "boundCycleSec": 0.5,
-            "boundHeight": 0.15,
-            "boundPitchAmp": 0.17,
+            "boundHeight": 0.19,
+            "boundPitchAmp": 0.2,
             "boundCrouch": 0.025,
             "boundLeadLag": 0.12,
             "boundFlightDuty": 0.54,
-            "boundStride": 1.12,
-            "boundSpineFlex": 0.12
+            "boundStride": 1.16,
+            "boundSpineFlex": 0.15
           },
           "legRadii": {
             "frontUpper": [
@@ -2304,9 +2301,10 @@
           "radiusStart": 0.045,
           "radiusEnd": 0.088,
           "blendK": 0.05,
+          "napFloorCurl": true,
           "length": 0.44,
-          "archHeight": 0.16,
-          "swayAmp": 0.07
+          "archHeight": 0.07,
+          "swayAmp": 0.065
         }
       },
       "materials": {
@@ -2431,20 +2429,10 @@
         },
         "markings": [
           {
-            "kind": "ellipsoid_region",
-            "space": "body",
-            "joint": "tailBase",
+            "kind": "tail_segment",
             "material": "cream",
-            "center": [
-              -0.4,
-              0.17,
-              0.06
-            ],
-            "radii": [
-              0.16,
-              0.16,
-              0.22
-            ]
+            "minT": 0.62,
+            "maxT": 1
           },
           {
             "kind": "head_plane",
@@ -3078,13 +3066,13 @@
           "stretch"
         ],
         "cruiseSpeed": [
-          0.82,
-          1.24
+          0.88,
+          1.32
         ],
-        "zoomiesSpeed": 3.1,
-        "minTurnRadius": 0.8,
-        "paceVariation": 0.28,
-        "burstChance": 0.2,
+        "zoomiesSpeed": 3.15,
+        "minTurnRadius": 0.68,
+        "paceVariation": 0.3,
+        "burstChance": 0.28,
         "canPerch": true,
         "perchChance": 0.24,
         "maxPerchLift": 0.09,
@@ -3098,30 +3086,32 @@
         "sleepGlyph": "z",
         "dayWeights": {
           "morning": {
-            "trot": 46,
-            "sniff": 24,
+            "trot": 40,
+            "zoomies": 20,
+            "sniff": 20,
             "sit": 14,
-            "zoomies": 10,
             "stretch": 6
           },
           "day": {
-            "trot": 44,
-            "sniff": 22,
-            "sit": 20,
-            "zoomies": 8,
+            "trot": 38,
+            "zoomies": 18,
+            "sniff": 20,
+            "sit": 18,
             "stretch": 6
           },
           "sunset": {
-            "trot": 36,
-            "sniff": 26,
-            "sit": 26,
-            "nap": 8,
+            "trot": 34,
+            "zoomies": 16,
+            "sniff": 22,
+            "sit": 18,
+            "nap": 6,
             "stretch": 4
           },
           "night": {
-            "nap": 62,
+            "nap": 56,
             "sit": 20,
-            "trot": 18
+            "trot": 18,
+            "zoomies": 6
           }
         }
       }
@@ -6935,8 +6925,8 @@
           "gait": {
             "gallopThreshold": 1.55,
             "boundCycleSec": 0.52,
-            "boundHeight": 0.14,
-            "boundPitchAmp": 0.16,
+            "boundHeight": 0.16,
+            "boundPitchAmp": 0.17,
             "boundCrouch": 0.025,
             "boundLeadLag": 0.12,
             "boundFlightDuty": 0.54,
@@ -8380,7 +8370,8 @@
           },
           "sunset": {
             "trot": 35,
-            "sit": 35,
+            "zoomies": 8,
+            "sit": 27,
             "sniff": 15,
             "nap": 10,
             "stretch": 5
